@@ -13,7 +13,7 @@
     "@capacitor/core": "latest",
     "@capacitor/local-notifications": "latest",
     "@capacitor/status-bar": "latest",
-    "@capgo/capacitor-social-login": "latest",
+    "@capgo/capacitor-social-login": "9.0.3",
     "@revenuecat/purchases-capacitor": "latest",
     "@supabase/supabase-js": "latest",
     "esbuild": "latest"
