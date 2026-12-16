@@ -14,6 +14,9 @@ const mf = 'android/app/src/main/AndroidManifest.xml';
 let man = fs.readFileSync(mf, 'utf8');
 if (!man.includes('POST_NOTIFICATIONS')) man = man.replace('<application', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application');
 if (!man.includes('screenOrientation')) man = man.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"');
+const drop=['com.google.android.gms.permission.AD_ID','android.permission.ACCESS_ADSERVICES_AD_ID','android.permission.ACCESS_ADSERVICES_TOPICS','android.permission.ACCESS_ADSERVICES_ATTRIBUTION','android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE','android.permission.USE_BIOMETRIC','android.permission.USE_FINGERPRINT','android.permission.SCHEDULE_EXACT_ALARM','android.permission.USE_EXACT_ALARM','com.amazon.inapp.purchasing.Permission.NOTIFY'];
+if (!man.includes('xmlns:tools')) man = man.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
+for (const d of drop) if (!man.includes('"'+d+'" tools:node')) man = man.replace('<application', `<uses-permission android:name="${d}" tools:node="remove" />\n    <application`);
 fs.writeFileSync(mf, man);
 // icons, adaptive icon background and splash
 const resDst = 'android/app/src/main/res';
