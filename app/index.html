@@ -1259,7 +1259,7 @@ let sb=null;try{if(NATIVE&&window.supabase)sb=window.supabase.createClient(SB_UR
 let pushT=null;
 var BE={
  live:()=>!!sb,
- async signUp(email,pw){if(!sb){newAcc(email,'email',pw);return{}}const{error}=await sb.auth.signUp({email,password:pw});if(error)return{error:/registered|exists/i.test(error.message)?'There’s already an account with that email. Log in instead.':error.message};return{}},
+ async signUp(email,pw){if(!sb){newAcc(email,'email',pw);return{}}const{data,error}=await sb.auth.signUp({email,password:pw});if(error)return{error:/registered|exists/i.test(error.message)?'There’s already an account with that email. Log in instead.':error.message};if(data&&data.session&&data.user){const r=await BE.after(data.user,'email');return{session:true,...r}}return{}},
  async verify(email,code,type){if(!sb)return /^\d{6}$/.test(code)?{}:{error:'Enter the 6-digit code from your email'};const{data,error}=await sb.auth.verifyOtp({email,token:code,type:type||'signup'});if(error)return{error:'That code didn’t work. Check it, or tap Resend.'};return await BE.after(data.user,'email')},
  async resend(email,type){if(sb)await sb.auth.resend({type:type||'signup',email})},
  async login(email,pw){const{data,error}=await sb.auth.signInWithPassword({email,password:pw});if(error)return{error:/confirm/i.test(error.message)?'Confirm your email first. We sent you a code.':'That email or password doesn’t match. Try again or reset it.'};return await BE.after(data.user,'email')},
@@ -1357,7 +1357,7 @@ function auth(mode,opt={}){
   $('#ago').onclick=()=>{const em=$('#aem').value.trim().toLowerCase(),pw=$('#apw').value;
    if(!okEmail(em))return err('That doesn’t look like an email');if(pw.length<8)return err('Use at least 8 characters for your password');
    const ex=ACC()[em];if(ex&&!(S.acct&&S.acct.email===em))return err('There’s already an account with that email. Log in instead.');if(ex){const a=ACC();delete a[em];putAcc(a)}
-   const b=$('#ago');b.disabled=true;b.textContent='Creating…';BE.signUp(em,pw).then(r=>{b.disabled=false;b.textContent='Create account';if(r.error)return err(r.error);bloop();auth('code',{email:em,done:opt.emailDone||opt.done,back:opt})})};
+   const b=$('#ago');b.disabled=true;b.textContent='Creating…';BE.signUp(em,pw).then(r=>{b.disabled=false;b.textContent='Create account';if(r.error)return err(r.error);bloop();if(r.session){if(r.remote){loadState(r.remote);return}const d=opt.emailDone||opt.done;if(d)d();return}auth('code',{email:em,done:opt.emailDone||opt.done,back:opt})})};
   $('#apw').onkeydown=e=>{if(e.key==='Enter')$('#ago').click()};return}
 }
 function finOnb(){setTimeout(schedRem,500);$('#sb').classList.remove('hot');const ob=S.ob||{};S.onb=true;if(!Object.values(S.days).some(a=>a.length))S.feat=[];S.cap=ob.lim?1:0;S.tips.tank=1;save();$('#onb').hidden=true;paywall('onboarding',()=>{show('home');renderWidget();levelCheck();if(!S.toured)enqueue(done=>tour(0,done))})}
