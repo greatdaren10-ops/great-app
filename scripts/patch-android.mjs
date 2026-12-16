@@ -26,4 +26,23 @@ for (const dir of fs.readdirSync(resDst)) {
   const sp = path.join(resDst, dir, 'splash.png');
   if (fs.existsSync(sp)) fs.copyFileSync(dir.includes('land') ? 'assets/splash-land.png' : 'assets/splash-port.png', sp);
 }
+
+// home screen widget + native plugin
+const javaDir = 'android/app/src/main/java/com/ohiole/drip';
+fs.mkdirSync(javaDir, { recursive: true });
+for (const f of fs.readdirSync('native/java')) fs.copyFileSync(path.join('native/java', f), path.join(javaDir, f));
+copyTree('native/res', resDst);
+let sx2 = fs.readFileSync(sx, 'utf8');
+if (!sx2.includes('widget_desc')) sx2 = sx2.replace('</resources>', '    <string name="widget_desc">See today\'s water and add a glass without opening Drip.</string>\n</resources>');
+fs.writeFileSync(sx, sx2);
+let man2 = fs.readFileSync(mf, 'utf8');
+if (!man2.includes('DripWidgetProvider')) man2 = man2.replace('</application>', `    <receiver android:name=".DripWidgetProvider" android:exported="false" android:label="Drip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.ohiole.drip.WIDGET_ADD" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/drip_widget_info" />
+        </receiver>
+    </application>`);
+fs.writeFileSync(mf, man2);
 console.log('android patched, versionCode', vc);

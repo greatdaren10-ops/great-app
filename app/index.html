@@ -912,7 +912,7 @@ let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S={...S,...s,days:{...(s.days||{})}}}catch(e){}
 if(!S.mm||typeof S.mm!=='object')S.mm={on:false,d:{}};if(!S.mm.d)S.mm.d={};applyTheme();
 function applyTheme(){const t=S.theme||'light',r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t}
-const save=()=>{applyTheme();if(window.__beReady&&NATIVE){BE.push();clearTimeout(window.__srT);window.__srT=setTimeout(schedRem,4000)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S.acct){const a=ACC();if(a[S.acct.email]){a[S.acct.email].data=S;a[S.acct.email].name=S.name;putAcc(a)}}};
+const save=()=>{applyTheme();if(window.__beReady&&NATIVE){BE.push();clearTimeout(window.__srT);window.__srT=setTimeout(()=>{schedRem();widgetSync()},1500)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S.acct){const a=ACC();if(a[S.acct.email]){a[S.acct.email].data=S;a[S.acct.email].name=S.name;putAcc(a)}}};
 const ds=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>ds(new Date());
 const L=()=>S.days[today()]||(S.days[today()]=[]);
@@ -1874,6 +1874,9 @@ $('#lpLog').onclick=()=>{$('#lpm').hidden=true;if(!S.onb){openApp();return}$('#w
 $('#lpSnap').onclick=()=>{$('#lpm').hidden=true;openApp();if(S.onb){show('home');setTimeout(openAsk,450)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nBack').click()});
 
+/* ---------- home screen widget (phones) ---------- */
+function widgetSync(){if(!NATIVE||!DN.DripWidget||!S.onb)return;try{DN.DripWidget.update({oz:+tot(today())||0,goal:+S.goal||64,unit:S.unit==='ml'?'ml':'oz',streak:streak()|0,addOz:8})}catch(e){}}
+async function widgetPull(){if(!NATIVE||!DN.DripWidget||!S.onb)return;try{const r=await DN.DripWidget.takePending();const oz=r&&+r.oz||0;if(oz>0){let left=oz;while(left>0){const a=Math.min(8,left);addDrink(a,'Widget sip','cup',a,'water');left-=a}if(tab==='home')show('home');toast(`Logged ${U(oz)} from your widget`)}}catch(e){}widgetSync()}
 /* ---------- boot ---------- */
 renderWidget();chrome();armNotif();
 setInterval(()=>{if(isLauncher())renderWidget()},60000);
@@ -1881,9 +1884,9 @@ if(NATIVE){document.body.classList.add('native','real');
  (async()=>{try{if(DN.StatusBar){await DN.StatusBar.setStyle({style:'LIGHT'})}}catch(e){}
   if(sb&&!S.acct){try{const{data}=await sb.auth.getSession();if(data&&data.session){const u=data.session.user;S.acct={email:u.email,via:(u.app_metadata&&u.app_metadata.provider)==='google'?'google':'email',id:u.id};const{data:pr}=await sb.from('progress').select('state').eq('user_id',u.id).maybeSingle();if(pr&&pr.state&&pr.state.onb&&!S.onb){S={...fresh(),...pr.state,acct:S.acct}}save()}}catch(e){}}
   await rcInit();
-  app.classList.add('open');chrome();if(!S.onb)onboard(0);else{show(tab);if(!S.plus)paywall('gate',()=>show(tab))}schedRem();
+  app.classList.add('open');chrome();if(!S.onb)onboard(0);else{show(tab);if(!S.plus)paywall('gate',()=>show(tab))}schedRem();setTimeout(widgetPull,800);
   if(DN.App){DN.App.addListener('backButton',()=>{const top=[...document.querySelectorAll('#app .cxs,#app .chov,#app .pwall')].pop();if(!$('#sheet').hidden){closeSheet();return}if(top&&top.classList.contains('cxs')){const b=top.querySelector('#cxb');b&&b.click();return}if(top)return;if(!$('#unlock').hidden)return;if(!$('#onb').hidden){const k=$('#obk');k&&k.click();return}if(tab!=='home'){show('home');return}DN.App.minimizeApp()});
-   DN.App.addListener('resume',()=>{rcSync();if(S.onb){renderWidget();if(tab==='home')show('home')}})}
+   DN.App.addListener('resume',()=>{rcSync();if(S.onb){renderWidget();if(tab==='home')show('home');widgetPull()}})}
  })()}
 }
 </script>
