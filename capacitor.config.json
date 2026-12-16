@@ -1,0 +1,13 @@
+{
+  "appId": "com.ohiole.drip",
+  "appName": "Drip",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fff6ea",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#f9694f" },
+    "SocialLogin": { "google": true, "facebook": false, "apple": false, "twitter": false }
+  }
+}

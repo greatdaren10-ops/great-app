@@ -1,0 +1,21 @@
+{
+  "name": "drip-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drip: Water Buddy, Android app",
+  "scripts": {
+    "prepare-www": "node scripts/prepare.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/app": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/local-notifications": "latest",
+    "@capacitor/status-bar": "latest",
+    "@capgo/capacitor-social-login": "latest",
+    "@revenuecat/purchases-capacitor": "latest",
+    "@supabase/supabase-js": "latest",
+    "esbuild": "latest"
+  }
+}
