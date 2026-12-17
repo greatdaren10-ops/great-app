@@ -12,6 +12,7 @@ strings = strings.replace(/<string name="app_name">[^<]*<\/string>/, '<string na
 fs.writeFileSync(sx, strings);
 const mf = 'android/app/src/main/AndroidManifest.xml';
 let man = fs.readFileSync(mf, 'utf8');
+if (!man.includes('android.permission.CAMERA')) man = man.replace('<application', '<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application');
 if (!man.includes('POST_NOTIFICATIONS')) man = man.replace('<application', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application');
 if (!man.includes('screenOrientation')) man = man.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"');
 const drop=['com.google.android.gms.permission.AD_ID','android.permission.ACCESS_ADSERVICES_AD_ID','android.permission.ACCESS_ADSERVICES_TOPICS','android.permission.ACCESS_ADSERVICES_ATTRIBUTION','android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE','android.permission.USE_BIOMETRIC','android.permission.USE_FINGERPRINT','android.permission.SCHEDULE_EXACT_ALARM','android.permission.USE_EXACT_ALARM','com.amazon.inapp.purchasing.Permission.NOTIFY'];

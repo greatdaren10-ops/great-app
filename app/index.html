@@ -18,20 +18,64 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .stage[data-mood=tgig] .eyes,.stage[data-mood=twink] .eyes{display:none}
 .stage[data-mood=tgig] .joy,.stage[data-mood=tgig] .mBig,.stage[data-mood=twink] .wink,.stage[data-mood=twink] .mSmile,.stage[data-mood=tboop] .bUp,.stage[data-mood=tboop] .mO,.stage[data-mood=tgig] .spark{display:inline}
 .stage[data-mood=tgig] .bd{animation:tgig .7s cubic-bezier(.3,1.3,.5,1)}.stage[data-mood=twink] .bd{animation:twk .65s ease-in-out}.stage[data-mood=tboop] .bd{animation:tboop .45s cubic-bezier(.3,1.4,.5,1)}
-.offc{position:relative;width:120px;height:86px;margin:2px auto 0}
-.offc svg{width:120px;height:86px;overflow:visible}
-.offc .cl{animation:ofl 3.2s ease-in-out infinite}
-.offc .sl{stroke-dasharray:90;stroke-dashoffset:90;animation:osl .7s .35s cubic-bezier(.3,1.4,.5,1) forwards}
-.offc .bar{animation:obl 1.6s ease-in-out infinite}.offc .bar:nth-child(2){animation-delay:.2s}.offc .bar:nth-child(3){animation-delay:.4s}
-@keyframes ofl{50%{transform:translateY(-5px)}}@keyframes osl{to{stroke-dashoffset:0}}@keyframes obl{0%,100%{opacity:.25}50%{opacity:.9}}
 .offw{text-align:center}.offw .nm{font-size:22px;font-weight:700;margin:4px 0}.offw .cm{color:var(--mute);margin:0 8px 14px}
-.offw .stage{width:110px;height:130px;margin:-8px auto 0}
 .offq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
 .offq button{border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:700;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.08);cursor:pointer}
 .offq button small{display:block;font-weight:500;font-size:12px;opacity:.75}
 .ghost{background:none;border:0;color:var(--wa);font:inherit;font-weight:700;padding:10px;cursor:pointer}
 #aiBtn{position:relative}#aiBtn.off{opacity:.88}#aiBtn .offp{display:none;position:absolute;top:10px;right:12px;white-space:nowrap;background:#fff;color:#7a6d68;font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px}#aiBtn.off .offp{display:inline-block}
 @media (prefers-reduced-motion:reduce){.offc .cl,.offc .bar{animation:none}.offc .sl{animation:none;stroke-dashoffset:0}}
+.stage .drip .mOk{display:inline}
+.stage[data-mood=happy] .mOk,.stage[data-mood=drink] .mOk,.stage[data-mood=goal] .mOk,.stage[data-mood=thirsty] .mOk,.stage[data-mood=sleep] .mOk,.stage[data-mood=think] .mOk,.stage[data-mood=full] .mOk,.stage[data-mood=tgig] .mOk,.stage[data-mood=twink] .mOk,.stage[data-mood=tboop] .mOk,.stage[data-mood=off] .mOk{display:none}
+.stage[data-mood=off] .worry,.stage[data-mood=off] .mSleep{display:inline}
+.scan{position:absolute;inset:0;z-index:80;background:#0d0a09;color:#fff;overflow:hidden;font-family:inherit}
+.scan video,.scan .frz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .vf{position:absolute;left:50%;top:43%;width:70%;aspect-ratio:3/4;transform:translate(-50%,-50%);border-radius:30px;box-shadow:0 0 0 2000px rgba(0,0,0,.38);transition:box-shadow .4s}
+.scan .c{position:absolute;width:46px;height:46px;border:5px solid #fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));animation:cbr 2.4s ease-in-out infinite}
+.scan .tl{top:-2px;left:-2px;border-right:0;border-bottom:0;border-top-left-radius:28px;--dx:-1;--dy:-1}
+.scan .tr{top:-2px;right:-2px;border-left:0;border-bottom:0;border-top-right-radius:28px;--dx:1;--dy:-1}
+.scan .bl{bottom:-2px;left:-2px;border-right:0;border-top:0;border-bottom-left-radius:28px;--dx:-1;--dy:1}
+.scan .br{bottom:-2px;right:-2px;border-left:0;border-top:0;border-bottom-right-radius:28px;--dx:1;--dy:1}
+@keyframes cbr{50%{transform:translate(calc(var(--dx)*3px),calc(var(--dy)*3px))}}
+.scan .beam{position:absolute;left:5%;right:5%;top:4%;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#8fdcff 20%,#fff 50%,#8fdcff 80%,transparent);box-shadow:0 0 22px 8px rgba(124,212,255,.55);opacity:0}
+.scan.busy .beam{opacity:1;animation:beam 1.5s ease-in-out infinite alternate}
+.scan.busy .c{border-color:#8fdcff;animation:cbusy .75s ease-in-out infinite alternate}
+.scan.busy .vf{box-shadow:0 0 0 2000px rgba(0,0,0,.55)}
+@keyframes beam{from{top:4%}to{top:94%}}
+@keyframes cbusy{to{transform:translate(calc(var(--dx)*-5px),calc(var(--dy)*-5px))}}
+.scan.done .c{border-color:#9be37a;animation:none}
+.scan .stop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.scan .rb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.scan .rb[hidden]{display:none}.scan .stop:has(#sfl[hidden])::after{content:"";width:44px}
+.scan .rb svg{width:22px;height:22px}.scan .rb.on{background:#ffd84d;color:#3a2e2a}
+.scan .ttl{font-weight:700;font-size:17px;background:rgba(0,0,0,.45);padding:9px 16px;border-radius:99px;backdrop-filter:blur(6px)}
+.scan .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 140px);text-align:center;font-weight:600;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6);margin:0;z-index:2}
+.scan .hint .dots i{background:#fff}
+.scan .sbot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 36px;z-index:2;transition:opacity .25s}
+.scan.busy .sbot,.scan.done .sbot,.scan.nocam .sbot,.scan.nocam .hint{opacity:0;pointer-events:none}
+.scan .gal{position:relative;justify-self:start;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.scan .gal svg{width:26px;height:26px}.scan .gal input,.scan .noc input{position:absolute;width:1px;height:1px;opacity:0}
+.scan .shut{width:80px;height:80px;border-radius:50%;border:5px solid #fff;background:transparent;padding:5px;cursor:pointer}
+.scan .shut span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s}
+.scan .shut:active span{transform:scale(.86)}
+.scan .noc{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--card);color:var(--ink);border-radius:26px;padding:22px 20px;text-align:center;z-index:3}
+.scan .noc[hidden]{display:none}
+.scan .noc h3{margin:6px 0 6px;font-size:20px}.scan .noc p{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+.scan .noc .stage{width:96px;height:112px;margin:0 auto}
+.scan .noc label.btn{position:relative;display:block;margin-top:8px}
+.offd{position:relative;width:140px;margin:0 auto}
+.offd .wf{display:block;width:58px;margin:0 auto -4px;overflow:visible}
+.offd .wf path{fill:none;stroke:#7cc6ff;stroke-width:5;stroke-linecap:round}
+.offd .wf circle{fill:#7cc6ff}
+.offd .wf .a{opacity:.15;animation:arc 2.8s ease-in-out infinite}
+.offd .wf .a2{animation-delay:.2s}.offd .wf .a3{animation-delay:.4s}
+@keyframes arc{12%,48%{opacity:1}62%,100%{opacity:.15}}
+.offd .wf .wx path{stroke:#f9694f;stroke-width:5}
+.offd .wf .wx{transform-origin:52px 36px;transform:scale(0);animation:wx 2.8s ease-in-out infinite}
+@keyframes wx{0%,58%{transform:scale(0)}68%{transform:scale(1.3)}76%,92%{transform:scale(1)}100%{transform:scale(0)}}
+.offd .stage{width:112px;height:132px;margin:0 auto;transform-origin:50% 92%;animation:look 2.8s ease-in-out infinite}
+@keyframes look{0%,100%{transform:rotate(0)}22%{transform:rotate(-8deg)}50%{transform:rotate(0)}72%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.scan .c,.scan.busy .c,.offd .stage,.offd .wf .a,.offd .wf .wx{animation:none}.offd .wf .a{opacity:.5}.scan.busy .beam{animation:none;top:48%}}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -894,7 +938,7 @@ function drip(mood='ok',outfit='none',lvl=.5){
 <path class="mOk x" d="M88 156q12 12 24 0" fill="none" stroke="#2b2321" stroke-width="4.5" stroke-linecap="round"/>
 <g class="mBig x"><path d="M84 153q16 26 32 0z" fill="#2b2321" stroke="#2b2321" stroke-width="3" stroke-linejoin="round"/><path d="M91 162.5q9 -8 18 0q-9 4.5 -18 0z" fill="#ff8aa0"/><path d="M100 159.8v2.2" stroke="#e46a86" stroke-width="1.4" stroke-linecap="round"/></g>
 <g class="mPant x"><path d="M85 151q15 22 30 0z" fill="#2b2321" stroke="#2b2321" stroke-width="3" stroke-linejoin="round"/><path d="M91.5 160.5q8.5 -8 17 0q-8.5 4.2 -17 0z" fill="#ff8aa0"/><path d="M100 157.8v2.2" stroke="#e46a86" stroke-width="1.4" stroke-linecap="round"/></g>
-<ellipse class="mSleep x" cx="100" cy="160" rx="4" ry="3" fill="#2b2321"/>
+<ellipse class="mSleep x" cx="100" cy="160" rx="5.5" ry="4.5" fill="#2b2321"/>
 <ellipse class="mO x" cx="110" cy="160" rx="5" ry="6" fill="#2b2321"/><path class="mFull x" d="M86 158q3.5 -5 7 0t7 0t7 0t7 0" stroke="#2b2321" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g class="sweat x" fill="#7cc6ff"><path d="M150 96q-6 9 0 13q6 -4 0 -13z"/></g>
 <g class="o-glasses x"><path d="M54 112h42v12a14 14 0 0 1-14 14h-14a14 14 0 0 1-14-14zM104 112h42v12a14 14 0 0 1-14 14h-14a14 14 0 0 1-14-14z" fill="#2b2321"/><path d="M96 117h8" stroke="#2b2321" stroke-width="4"/><path d="M62 119h12M112 119h12" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/></g>
@@ -1182,7 +1226,7 @@ function openApp(){
 function closeApp(){$('#sb').classList.remove('hot');app.classList.remove('open','rec');chrome();renderWidget();armNotif()}
 
 $('#nHome').onclick=()=>{shadeClose();$('#lpm').hidden=true;if(!isLauncher())closeApp()};
-$('#nBack').onclick=()=>{if(!$('#cine').hidden){$('#cok').click();return}if(!$('#shade').hidden){shadeClose();return}if(!$('#lpm').hidden){$('#lpm').hidden=true;return}if(!$('#unlock').hidden){$('#unlock').hidden=true;return}if(!$('#sheet').hidden){closeSheet();return}if(app.classList.contains('rec')){app.classList.remove('rec');chrome();return}if(isLauncher())return;if(!$('#onb').hidden){return}if(tab==='levels'){show('awards');return}if(tab!=='home'){show('home');return}closeApp()};
+$('#nBack').onclick=()=>{if(!$('#cine').hidden){$('#cok').click();return}if(!$('#shade').hidden){shadeClose();return}if(!$('#lpm').hidden){$('#lpm').hidden=true;return}if(!$('#unlock').hidden){$('#unlock').hidden=true;return}if($('#scan')){closeScan();mood(base());return}if(!$('#sheet').hidden){closeSheet();return}if(app.classList.contains('rec')){app.classList.remove('rec');chrome();return}if(isLauncher())return;if(!$('#onb').hidden){return}if(tab==='levels'){show('awards');return}if(tab!=='home'){show('home');return}closeApp()};
 $('#nRec').onclick=()=>{if(isLauncher()){toast('Open Drip first to see it here');return}app.classList.toggle('rec');chrome()};
 app.addEventListener('click',e=>{if(app.classList.contains('rec')){e.stopPropagation();app.classList.remove('rec');chrome()}},true);
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sfx.swish();const t=b.dataset.t;if((t==='awards'&&!has('awards'))||(t==='stats'&&!has('stats'))){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');toast(t==='awards'?'Log your first drink to unlock Awards':'Log 3 drinks to unlock Stats');return}show(t)};
@@ -1416,7 +1460,7 @@ let touring=false,pend=[];
 const TOUR=[
  {sel:'#mainStage',t:"This is me! I fill up when you drink and slowly drain through the day. Keep me topped up!"},
  {sel:'.cups',t:'Tap a cup to log water. Go on, try one now!',act:'.cup'},
- {sel:'#aiBtn',t:"Drinking something else? Snap a photo or just tell me, and I'll work out how much counts as water."},
+ {sel:'#aiBtn',t:"Drinking something else? Scan it with your camera and I'll work out how much counts as water."},
  {sel:'.tank',t:'This is my tank. Sipping all day beats chugging it all at once.'},
  {sel:'#lvp',t:'Every ounce up to your goal earns XP. Level up from Puddle all the way to Tsunami!'},
  {sel:'#tabs',t:"Quests, awards, your stats and new characters all live down here. Let's get hydrated!"}];
@@ -1656,7 +1700,7 @@ function home(lv,pp0){
  $('#view').innerHTML=`<div class="hd"><div><div class="brand"><img src="${ICONURL}" alt=""><b>Drip</b></div><span class="hi">${greet()}${S.name?', '+esc(S.name):''}</span></div><div class="pills"><button class="pill lvp" id="lvp" style="--gc:${LV[level()-1].c}" aria-label="Level ${level()}, see levels">${gem(level()-1)}Lv ${level()}</button><div class="pill" title="Goal streak" id="skp" role="button" tabindex="0"><svg viewBox="0 0 24 24"><path fill="#ff8a1f" d="M12 1.5c1.2 4.2 6.5 6.3 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.4 0 2.2 1 3.4 2.2 3.4 0-4.2-.9-6.4 1.1-9.5z"/></svg>${s}</div></div></div>
  <div class="hero"><div class="blob"></div><div class="bubble" id="say">Hi!</div>${curBud()?`<div id="mainStage" class="bmain" data-mood="ok">${rig(curBud(),budMood(),show0)}</div>`:`<div id="mainStage" class="stage" data-mood="ok" data-outfit="${S.outfit}">${drip('ok',S.outfit,show0).replace(/^<div class="stage"[^>]*>|<\/div>$/g,'')}</div>`}
  <div class="amt"><b id="oz">${V(t)}</b> <span>of ${U(S.goal)}</span></div>${p>=(S.cap?1.05:1.5)||(S.cap&&p>=1)?S.cap?'<div class="fullc warn">You’ve reached your limit for today</div>':'<div class="fullc warn">Well hydrated · no need for more today</div>':p>=1?'<div class="fullc">Full for today ✓</div>':''}<div class="prog${p>=1?' done':''}"><i style="width:${Math.min(100,pp*100)}%"></i></div><div class="tank">${curBud()?esc(curBud().n):'Drip'}’s tank <b id="tkp">${Math.round(tk.f*100)}%</b><span id="tmix"></span> · drains as your body uses water</div>${!S.tips.tank&&L().length?'<div class="coach" id="coach"><b>Meet Drip’s tank</b><span>It fills when you drink and slowly drains as your body uses water. Keep Drip topped up with steady sips through the day!</span><button id="cgot">Got it</button></div>':''}</div>
- <button class="ai" id="aiBtn"><span class="aic">${sparkSvg}</span><span><b>Snap your drink</b><small>Take a photo. Drip works out the drink and the ounces.</small></span><span class="offp">Offline</span></button>
+ <button class="ai" id="aiBtn"><span class="aic">${sparkSvg}</span><span><b>Snap your drink</b><small>Point your camera. Drip works out the drink and the ounces.</small></span><span class="offp">Offline</span></button>
  <div class="card"><h2>Quick add</h2><div class="cups">${CUPS.map(([n,oz,c],i)=>`<button class="cup" data-i="${i}" style="background:${c}">${cupSvg(i)}${n}<small>${U(oz)}</small></button>`).join('')}</div></div>
  <div class="card"><div class="hd"><h2 style="margin:0">Today</h2>${L().length?'<button class="undo" id="undo">Undo last</button>':''}</div><div class="log" style="margin-top:10px">${L().length?L().slice().reverse().map(e=>`<div class="li"><i style="background:${e.kind&&e.kind!=='water'?mix(KIND[e.kind][1],'#ffffff',.6):''}">${e.src==='ai'?`<span style="color:var(--co)">${sparkSvg}</span>`:cupSvg(1)}</i><div><b>${esc(e.label)}</b><small>${esc(e.t)}${e.raw&&e.raw!==e.oz?` · ${U(e.raw)} drink`:''}</small></div><span>+${U(e.oz)}</span></div>`).join(''):'<p class="note" style="margin:0;color:var(--mute)">Nothing yet. Drip is waiting!</p>'}</div>${L().length?'<button class="ffw" id="ffw">Prototype: skip ahead 1 hour to watch Drip drain</button>':''}</div>
  <p class="foot">Prototype · drinks are saved in this browser only<br>Tip: pull down from the top of the phone, or long-press the Drip icon</p>`;
@@ -1664,7 +1708,7 @@ function home(lv,pp0){
  $('#mainStage').onclick=()=>{const now=Date.now();if(now-(window.__tapT||0)<380)return;window.__tapT=now;bloop();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}if(curBud()){setBud('sig',2200);return}clearTimeout(moodT);const st=$('#mainStage'),R=['tgig','twink','tboop'];window.__tapN=((window.__tapN||0)+1)%R.length;st.dataset.mood='';void st.offsetWidth;st.dataset.mood=R[window.__tapN];st.dataset.temp='1';cur='tap';const b=$('#say');b.textContent=pick(LINES.tap);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');moodT=setTimeout(()=>mood(base()),1300)};
  $('.cups').onclick=e=>{const b=e.target.closest('.cup');if(!b)return;const [n,oz]=CUPS[b.dataset.i];pace(oz,()=>{bloop();const prev=[tank().f,pct()];const r=addDrink(oz,n==='Sip'?'Sip of water':n==='Big jug'?'Big jug of water':n+' of water','cup');refreshHome(prev);celebrate(r)})};
  const u=$('#undo');if(u)u.onclick=()=>{L().pop();save();bloop(false);home()};
- $('#aiBtn').onclick=()=>openAsk();netMark();$('#lvp').onclick=()=>show('levels');
+ $('#aiBtn').onclick=()=>openScan();netMark();$('#lvp').onclick=()=>show('levels');
  paint($('#mainStage'));$('#skp').onclick=streakInfo;const cg=$('#cgot');if(cg)cg.onclick=()=>{S.tips.tank=1;save();$('#coach').remove()};freezeCheck();
  const ff=$('#ffw');if(ff)ff.onclick=()=>{Object.values(S.days).forEach(a=>a.forEach(e=>{if(e.ms)e.ms-=3600000}));save();const st=$('#mainStage'),k=tank().f;setLvl(st,k);paint(st);$('#tkp').textContent=Math.round(k*100)+'%';mood(base());toast('Skipped ahead 1 hour')};
 }
@@ -1806,41 +1850,77 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 
 const isOff=()=>navigator.onLine===false;
 function offlineSheet(blob){
- const s=$('#sheetIn');$('#sheet').hidden=false;mood('off',2600);
- s.innerHTML=`<div class="grab"></div><div class="offw"><div class="offc" aria-hidden="true"><svg viewBox="0 0 120 86"><g class="cl"><path d="M30 66a18 18 0 0 1 2-36 26 26 0 0 1 50-4 20 20 0 0 1 8 40z" fill="#e3f2ff" stroke="#a8d4f5" stroke-width="3"/><g transform="translate(46 36)" fill="#7cc6ff"><rect class="bar" x="0" y="14" width="6" height="8" rx="2"/><rect class="bar" x="11" y="8" width="6" height="14" rx="2"/><rect class="bar" x="22" y="1" width="6" height="21" rx="2"/></g></g><line class="sl" x1="28" y1="14" x2="96" y2="76" stroke="#f9694f" stroke-width="6" stroke-linecap="round"/></svg></div>
- <div class="nm">You’re offline</div><p class="cm">${blob?'I need internet to look at photos.':'Snapping needs internet.'} Tap what you drank and I’ll count it now.</p>
+ closeScan();const s=$('#sheetIn');$('#sheet').hidden=false;mood('off',2600);
+ s.innerHTML=`<div class="grab"></div><div class="offw"><div class="offd" aria-hidden="true"><svg class="wf" viewBox="0 0 60 46"><path class="a a3" d="M6 18a34 34 0 0 1 48 0"/><path class="a a2" d="M14 26a22 22 0 0 1 32 0"/><path class="a a1" d="M22 34a10 10 0 0 1 16 0"/><circle cx="30" cy="40" r="4"/><g class="wx"><path d="M47 31l10 10M57 31l-10 10"/></g></svg>${drip('off',S.outfit,pct())}</div>
+ <div class="nm">You’re offline</div><p class="cm">${blob?'I need internet to check your photo.':'Scanning needs internet.'} Tap what you drank and I’ll count it now.</p>
  <div class="offq">${CUPS.map(([n,oz,c],i)=>`<button data-i="${i}" style="background:${c}">${n}<small>${U(oz)}</small></button>`).join('')}</div>
- <button class="btn" id="offT">Type it instead</button><button class="ghost" id="offR">Try the camera again</button></div>`;
+ <button class="ghost" id="offR">Try scanning again</button></div>`;
  s.querySelector('.offq').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const [n,oz]=CUPS[b.dataset.i];closeSheet();
   pace(oz,()=>{bloop();const prev=[tank().f,pct()];const r=addDrink(oz,n==='Sip'?'Sip of water':n==='Big jug'?'Big jug of water':n+' of water','cup');try{refreshHome(prev)}catch(e){try{home()}catch(_){}}celebrate(r)})};
- $('#offT').onclick=()=>openAsk(true);
- $('#offR').onclick=()=>{if(isOff()){const c=s.querySelector('.offc');c.style.animation='none';void c.offsetWidth;c.style.animation='tboop .5s';toast('Still offline. Check your Wi-Fi or data.')}else openAsk()};
+ $('#offR').onclick=()=>{if(isOff()){const d=s.querySelector('.offd .stage');d.style.animation='none';void d.offsetWidth;d.style.animation='tboop .5s';toast('Still offline. Check your Wi-Fi or data.')}else openScan()};
 }
+document.addEventListener('visibilitychange',()=>{const e=$('#scan');if(!e)return;if(document.hidden)stopCam();else if(!e.classList.contains('busy')&&!e.classList.contains('done')&&e.querySelector('.frz').hidden)startCam(e)});
 function netMark(){const b=$('#aiBtn');if(b)b.classList.toggle('off',isOff())}
 addEventListener('offline',()=>{netMark()});
-addEventListener('online',()=>{netMark();if(!$('#sheet').hidden&&$('#offR'))openAsk();else toast('Back online. Snapping works again.')});
-function openAsk(typeOnly){
- if(isOff()&&typeOnly!==true){offlineSheet();return}
- const s=$('#sheetIn');$('#sheet').hidden=false;
- s.innerHTML=`<div class="grab"></div><h2>What did you drink?</h2><p>Snap it or say it. Drip figures out the drink, the size, and how much counts as water.</p>
- <label class="snap"><input type="file" accept="image/*" capture="environment" id="pic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="4" fill="#fff"/><circle cx="12" cy="14" r="4" fill="#4fb3ff"/><rect x="8" y="4" width="8" height="4" rx="1.5" fill="#fff"/></svg><span>Snap your drink<small>Take or choose a photo</small></span></label>
- <div class="or">or tell Drip</div>
- <div class="tell"><textarea id="txt" rows="1" placeholder="e.g. a large iced coffee"></textarea>${dict?'<button class="mic" id="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>':''}<button class="send" id="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
- <div class="chips" id="chips">${['Bottle of water','Large iced coffee','Can of soda','Glass of milk','Cup of green tea'].map(c=>`<button>${c}</button>`).join('')}</div>
- <p class="aiNote">${sample?'Drip estimates the amount. You can always adjust it.':'Photo checks aren’t available here, so Drip will guess from your words.'}</p>`;
- mood('think');
- const ta=$('#txt');
- $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){ta.value=b.textContent;analyze(null,ta.value)}};
- $('#go').onclick=()=>{if(ta.value.trim())analyze(null,ta.value.trim());else{ta.focus();toast('Type or say what you drank')}};
- ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#go').click()}};
- $('#pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{curBlob=await shrink(f)}catch(err){toast('Couldn’t read that photo');return}analyze(curBlob,ta.value.trim())};
- const mic=$('#mic');
- if(mic){let on=false;mic.onclick=()=>{if(on){dict.stop().catch(()=>{});return}
-  dict.start().catch(err=>{if(err&&err.code==='not_granted'){mic.remove()}});
-  dict.onPartial(({text})=>{ta.placeholder=text||'Listening…'});
-  dict.onFinal(({text})=>{ta.value=(ta.value+' '+text).trim()});
-  dict.onState(({state})=>{on=state==='listening';mic.classList.toggle('live',on);if(!on){ta.placeholder='e.g. a large iced coffee';if(ta.value.trim())analyze(null,ta.value.trim())}});
- }}
+addEventListener('online',()=>{netMark();if(!$('#sheet').hidden&&$('#offR'))openScan();else toast('Back online. Snapping works again.')});
+let scanStream=null;
+function stopCam(){if(scanStream){try{scanStream.getTracks().forEach(t=>t.stop())}catch(e){}scanStream=null}}
+function closeScan(){stopCam();const e=$('#scan');if(e){e.remove();if(ctl){ctl.abort();ctl=null}}}
+function camFail(el){el.classList.add('nocam');el.querySelector('.noc').hidden=false}
+async function startCam(el){
+ const v=el.querySelector('video');el.classList.remove('nocam');el.querySelector('.noc').hidden=true;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail(el);return}
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}},audio:false});
+  if(!document.body.contains(el)||el.classList.contains('busy')){st.getTracks().forEach(t=>t.stop());return}
+  stopCam();scanStream=st;v.srcObject=st;await v.play().catch(()=>{});
+  const tr=st.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};el.querySelector('#sfl').hidden=!cap.torch;
+ }catch(e){if(document.body.contains(el))camFail(el)}}
+function openScan(){
+ if(isOff()){offlineSheet();return}
+ closeSheet();closeScan();
+ const el=document.createElement('div');el.id='scan';el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan your drink');
+ el.innerHTML=`<video playsinline muted autoplay></video><img class="frz" alt="" hidden>
+ <div class="vf"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="beam"></div></div>
+ <div class="stop"><button class="rb" id="sx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span class="ttl">Scan your drink</span><button class="rb" id="sfl" aria-label="Flash" hidden><svg viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg></button></div>
+ <p class="hint" id="shint">Fit your drink inside the corners</p>
+ <div class="sbot"><label class="gal" aria-label="Choose a photo"><input type="file" accept="image/*" id="sgal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#fff"/><path d="M5 18l5-5 3 3 2-2 4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></label><button class="shut" id="shut" aria-label="Scan drink"><span></span></button><span></span></div>
+ <div class="noc" hidden>${drip('think',S.outfit,pct())}<h3>Let Drip see your drink</h3><p>Allow the camera so Drip can scan what you’re drinking.</p><button class="btn" id="sre">Allow camera</button><label class="btn ghost">Use phone camera<input type="file" accept="image/*" capture="environment" id="scap"></label></div>`;
+ $('#sheet').parentElement.appendChild(el);mood('think');
+ const pick2=async f=>{if(!f)return;let b;try{b=await shrink(f)}catch(e){toast('Couldn’t read that photo');return}scanBlob(el,b)};
+ el.querySelector('#sx').onclick=()=>{closeScan();mood(base())};
+ el.querySelector('#sgal').onchange=e=>pick2(e.target.files[0]);
+ el.querySelector('#scap').onchange=e=>pick2(e.target.files[0]);
+ el.querySelector('#sre').onclick=()=>startCam(el);
+ el.querySelector('#sfl').onclick=async e=>{const btn=e.currentTarget,t=scanStream&&scanStream.getVideoTracks()[0];if(!t)return;const on=!btn.classList.contains('on');try{await t.applyConstraints({advanced:[{torch:on}]});btn.classList.toggle('on',on)}catch(_){}};
+ el.querySelector('#shut').onclick=async()=>{const v=el.querySelector('video');if(!v.videoWidth){toast('Camera is still starting…');return}
+  const k=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b)scanBlob(el,b)};
+ startCam(el);
+}
+async function scanBlob(el,blob){
+ if(isOff()){offlineSheet(blob);return}
+ if(curUrl)URL.revokeObjectURL(curUrl);curBlob=blob;curUrl=URL.createObjectURL(blob);
+ const fz=el.querySelector('.frz');fz.src=curUrl;fz.hidden=false;stopCam();el.classList.remove('nocam');el.querySelector('.noc').hidden=true;
+ el.classList.add('busy');el.querySelector('#shint').innerHTML='Drip is checking your drink<span class="dots"> <i></i><i></i><i></i></span>';
+ const t0=Date.now(),out=await aiLook(blob);
+ if(!document.body.contains(el)||out.abort)return;
+ if(out.off){offlineSheet(blob);return}
+ const wait=Math.max(0,900-(Date.now()-t0));if(wait)await new Promise(r=>setTimeout(r,wait));
+ if(!document.body.contains(el))return;
+ el.classList.remove('busy');el.classList.add('done');await new Promise(r=>setTimeout(r,320));
+ if(!document.body.contains(el))return;
+ stopCam();el.remove();showScan(out);
+}
+async function aiLook(blob){
+ if(!sample||!aiImages)return{none:true};
+ ctl=new AbortController();
+ const prompt=`You are Drip, a cheerful water-droplet mascot in a hydration tracking app. The user scanned a photo of something they are about to drink or just drank.
+ONLY drinks count: a beverage or drinkable liquid in a glass, cup, mug, can, bottle, carton, jug or similar (water, sparkling water, coffee, tea, juice, soda, milk, plant milk, smoothie, shake, sports drink, energy drink, kombucha, coconut water, alcoholic drinks). Anything else is NOT a drink: fruit (even juicy fruit like apples, oranges or watermelon), food, snacks, meals, soup, ice cream, an empty container with no liquid, people, pets, objects, screens, or liquids that are not for drinking. If it is not clearly a drink, set is_drink to false and use comment to tell them kindly that you only scan drinks.
+For a drink: identify it and estimate its total volume in US fluid ounces. Use typical sizes when unclear (glass 8, can 12, water bottle 16.9, medium cafe cup 16, large cafe cup 20-24). If several drinks are shown, add them up.
+Estimate hydration credit in oz: water, sparkling water and sports drinks about 100%; tea, coffee, milk and smoothies about 90%; juice and soda about 85%; energy drinks about 80%; alcoholic drinks 0%.
+Reply with JSON only: {"is_drink":boolean,"drink":"short name, 1-4 words","kind":"one of water, coffee, tea, juice, soda, milk, sports, other","oz":number,"hydration_oz":number,"comment":"one playful line in Drip's voice, at most 12 words, no emoji","color":"hex color of the liquid as it looks in a glass, e.g. #FF8A00 for Fanta orange, #C9F29A for Sprite, #5A2A14 for cola"}`;
+ try{const v=await sample.json(prompt,{images:[blob],modelTier:'quick',signal:ctl.signal});ctl=null;return v&&typeof v==='object'?{r:v}:{none:true}}
+ catch(e){ctl=null;if(e&&e.name==='AbortError')return{abort:true};if(isOff()||e instanceof TypeError)return{off:true};if(e&&e.code==='rate_limited')return{limit:true};return{none:true}}
 }
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});const k=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
 function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)\s*(fl\.?\s*oz|oz|ounces?|ml|millilit\w*|l|lit\w*)\b/);
@@ -1849,34 +1929,21 @@ function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)
  const f=/beer|wine|vodka|whisk|cocktail|alcohol|tequila|rum\b/.test(t)?0:/energy/.test(t)?.8:/soda|cola|pop\b|fanta|sprite|coke|pepsi|7.?up|mountain dew|dr\.? ?pepper|ginger ale|root beer|soft drink|juice|lemonade|smoothie/.test(t)?.85:/coffee|tea|latte|espresso|milk|cappuccino|matcha/.test(t)?.9:1;
  const drink=t.replace(/^(i (just )?(had|drank)|a|an)\s+/,'').replace(/\s+/g,' ').trim().slice(0,28)||'Drink';
  return{is_drink:true,drink:drink.charAt(0).toUpperCase()+drink.slice(1),oz:fmt(oz),hydration_oz:fmt(oz*f),comment:f===0?'That one doesn’t hydrate me, sorry!':pick(['Ooh, gimme gimme!','Pour it in!','Yum, logging that!'])}}
-async function analyze(blob,text){
- if(blob&&isOff()){offlineSheet(blob);return}
- const s=$('#sheetIn');if(dict)try{dict.stop()}catch(e){}
- if(curUrl)URL.revokeObjectURL(curUrl);curUrl=blob?URL.createObjectURL(blob):null;
- s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="think">${drip('think',S.outfit,pct())}<p>Drip is looking<span class="dots"> <i></i><i></i><i></i></span></p></div>`;
- let r=null,ai=false;
- if(sample&&(!blob||aiImages)){
-  ctl=new AbortController();
-  const prompt=`You are Drip, a cheerful water-droplet mascot in a hydration tracking app. The user is logging something they just drank${blob?' (photo attached)':''}.${text?` Their words: """${text.slice(0,300)}"""`:''}
-Identify the drink and estimate its total volume in US fluid ounces. Use typical sizes when unclear (glass 8, can 12, water bottle 16.9, medium cafe cup 16, large cafe cup 20-24). If several drinks or servings are mentioned, add them up.
-Estimate hydration credit in oz: water, sparkling water and sports drinks about 100%; tea, coffee and milk about 90%; juice and soda about 85%; energy drinks about 80%; alcoholic drinks 0%.
-If the photo or text is clearly not a drink, set is_drink to false.
-Reply with JSON only: {"is_drink":boolean,"drink":"short name, 1-4 words","kind":"one of water, coffee, tea, juice, soda, milk, sports, other","oz":number,"hydration_oz":number,"comment":"one playful line in Drip's voice, at most 12 words, no emoji","color":"hex color of the liquid as it looks in a glass, e.g. #FF8A00 for Fanta orange, #C9F29A for Sprite, #5A2A14 for cola"}`;
-  try{const v=await sample.json(prompt,{images:blob?[blob]:undefined,modelTier:'quick',signal:ctl.signal});if(v&&typeof v==='object'){r=v;ai=true}}
-  catch(e){if(e&&e.name==='AbortError')return;if(blob&&!text&&(isOff()||e instanceof TypeError)){ctl=null;if(!$('#sheet').hidden)offlineSheet(blob);return}if(e&&e.code==='rate_limited')toast('Drip needs a breather. Try again in a bit.');else if(e&&e.code==='not_granted')toast('Drip made a quick guess instead');}
-  ctl=null;
- }
- if($('#sheet').hidden)return;
- if(!r){if(blob&&!text){s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="">`:''}<div class="res">${drip('think',S.outfit,pct())}<div class="nm">Hmm, I can’t see it</div><p class="cm">Drip can’t check photos right now. Tell me what it was instead?</p><button class="btn" id="back">Type it instead</button></div>`;$('#back').onclick=openAsk;return}r=guess(text)}
- if(r.is_drink===false){s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="">`:''}<div class="res">${drip('thirsty',S.outfit,pct())}<div class="nm">That’s not a drink!</div><p class="cm">${esc(r.comment||'I can only drink drinks, silly.')}</p><button class="btn" id="back">Try again</button></div>`;$('#back').onclick=openAsk;return}
+function showScan(out){
+ const s=$('#sheetIn');$('#sheet').hidden=false;const th=curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:'';
+ const again=(title,msg,md)=>{s.innerHTML=`<div class="grab"></div>${th}<div class="res">${drip(md,S.outfit,pct())}<div class="nm"></div><p class="cm"></p><button class="btn" id="back">Scan again</button></div>`;s.querySelector('.nm').textContent=title;s.querySelector('.cm').textContent=msg;$('#back').onclick=openScan};
+ if(out.limit){again('Drip needs a breather','You’ve scanned a lot today. Try again in a bit, or tap a cup on the home screen.','full');return}
+ const r=out.r;
+ if(!r){again('Hmm, I couldn’t read that','Get the whole drink inside the corners, in good light, and scan again.','think');return}
+ if(r.is_drink===false){again('That’s not a drink!',String(r.comment||'I only scan drinks. Point me at your glass, cup or bottle.').slice(0,120),'thirsty');return}
  let oz=Math.min(200,Math.max(.5,+r.oz||8)),ratio=Math.min(1,Math.max(0,(+r.hydration_oz>=0?+r.hydration_oz:oz)/oz));
  const name=String(r.drink||'Drink').slice(0,32),comment=String(r.comment||'').slice(0,90);
  const draw=()=>{s.querySelector('#ozv').textContent=U(oz);s.querySelector('#cnt').textContent=ratio>=.99?'All of it counts as water':ratio===0?'Doesn’t count toward water':`Counts as ${U(oz*ratio)} of water`};
- s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="res">${drip('happy',S.outfit,pct())}<div class="nm"></div><p class="cm"></p><div class="step"><button id="dm" aria-label="Less">−</button><b id="ozv"></b><button id="dp" aria-label="More">+</button></div><span class="cnt" id="cnt"></span><div class="row2"><button class="btn ghost" id="cx">Cancel</button><button class="btn blue" id="ok">Log it</button></div><p class="aiNote">${ai?'Drip’s best guess. Adjust if it looks off.':'Quick guess from your words. Adjust if needed.'}</p></div>`;
+ s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="res">${drip('happy',S.outfit,pct())}<div class="nm"></div><p class="cm"></p><div class="step"><button id="dm" aria-label="Less">−</button><b id="ozv"></b><button id="dp" aria-label="More">+</button></div><span class="cnt" id="cnt"></span><div class="row2"><button class="btn ghost" id="cx">Cancel</button><button class="btn blue" id="ok">Log it</button></div><p class="aiNote">Drip’s best guess. Adjust if it looks off.</p></div>`;
  s.querySelector('.nm').textContent=name;s.querySelector('.cm').textContent=comment;draw();
  $('#dm').onclick=()=>{oz=Math.max(1,fmt(oz-(oz>16?2:1)));draw()};$('#dp').onclick=()=>{oz=Math.min(200,fmt(oz+(oz>=16?2:1)));draw()};
  $('#cx').onclick=closeSheet;
- $('#ok').onclick=()=>{const h=fmt(oz*ratio);closeSheet();pace(oz,()=>{bloop();const prev=[tank().f,pct()];const kk=KIND[r.kind]?r.kind:kindOf(name+' '+(text||'')),cc=/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:(kk==='water'?null:dcol(name+' '+(text||''),kk));const res=addDrink(h,name,'ai',oz,kk,cc);refreshHome(prev);celebrate(res)})};
+ $('#ok').onclick=()=>{const h=fmt(oz*ratio);closeSheet();pace(oz,()=>{bloop();const prev=[tank().f,pct()];const kk=KIND[r.kind]?r.kind:kindOf(name),cc=/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:(kk==='water'?null:dcol(name,kk));const res=addDrink(h,name,'ai',oz,kk,cc);refreshHome(prev);celebrate(res)})};
 }
 
 /* ---------- Android extras: notification shade + app shortcuts ---------- */
@@ -1893,7 +1960,7 @@ $('#shade').onclick=e=>{if(e.target.id==='shade')shadeClose()};
 let sy=null;$('#shp').onpointerdown=e=>{sy=e.clientY};$('#shp').onpointerup=e=>{if(sy!=null&&sy-e.clientY>40)shadeClose();sy=null};
 $('#tiles').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
 $('#shLog').onclick=()=>{shadeClose();$('#wgb').click()};
-$('#shSnap').onclick=()=>{shadeClose();openApp();if(S.onb){show('home');setTimeout(openAsk,450)}};
+$('#shSnap').onclick=()=>{shadeClose();openApp();if(S.onb){show('home');setTimeout(openScan,450)}};
 $('#shOpen').onclick=()=>{shadeClose();openApp()};
 let lpT=null,lpDone=false;
 const di=$('#openDrip');
@@ -1903,7 +1970,7 @@ di.oncontextmenu=e=>e.preventDefault();
 di.onclick=e=>{if(lpDone){e.preventDefault();lpDone=false;return}openApp()};
 $('#launch').addEventListener('click',e=>{if(!e.target.closest('#lpm,#openDrip'))$('#lpm').hidden=true});
 $('#lpLog').onclick=()=>{$('#lpm').hidden=true;if(!S.onb){openApp();return}$('#wgb').click()};
-$('#lpSnap').onclick=()=>{$('#lpm').hidden=true;openApp();if(S.onb){show('home');setTimeout(openAsk,450)}};
+$('#lpSnap').onclick=()=>{$('#lpm').hidden=true;openApp();if(S.onb){show('home');setTimeout(openScan,450)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nBack').click()});
 
 /* ---------- home screen widget (phones) ---------- */
@@ -1917,7 +1984,7 @@ if(NATIVE){document.body.classList.add('native','real');
   if(sb&&!S.acct){try{const{data}=await sb.auth.getSession();if(data&&data.session){const u=data.session.user;S.acct={email:u.email,via:(u.app_metadata&&u.app_metadata.provider)==='google'?'google':'email',id:u.id};const{data:pr}=await sb.from('progress').select('state').eq('user_id',u.id).maybeSingle();if(pr&&pr.state&&pr.state.onb&&!S.onb){S={...fresh(),...pr.state,acct:S.acct}}save()}}catch(e){}}
   await rcInit();
   app.classList.add('open');chrome();if(!S.onb)onboard(0);else{show(tab);if(!S.plus)paywall('gate',()=>show(tab))}schedRem();setTimeout(widgetPull,800);
-  if(DN.App){DN.App.addListener('backButton',()=>{const top=[...document.querySelectorAll('#app .cxs,#app .chov,#app .pwall')].pop();if(!$('#sheet').hidden){closeSheet();return}if(top&&top.classList.contains('cxs')){const b=top.querySelector('#cxb');b&&b.click();return}if(top)return;if(!$('#unlock').hidden)return;if(!$('#onb').hidden){const k=$('#obk');k&&k.click();return}if(tab!=='home'){show('home');return}DN.App.minimizeApp()});
+  if(DN.App){DN.App.addListener('backButton',()=>{const top=[...document.querySelectorAll('#app .cxs,#app .chov,#app .pwall')].pop();if($('#scan')){closeScan();mood(base());return}if(!$('#sheet').hidden){closeSheet();return}if(top&&top.classList.contains('cxs')){const b=top.querySelector('#cxb');b&&b.click();return}if(top)return;if(!$('#unlock').hidden)return;if(!$('#onb').hidden){const k=$('#obk');k&&k.click();return}if(tab!=='home'){show('home');return}DN.App.minimizeApp()});
    DN.App.addListener('resume',()=>{rcSync();if(S.onb){renderWidget();if(tab==='home')show('home');widgetPull()}})}
  })()}
 }
