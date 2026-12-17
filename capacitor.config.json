@@ -7,7 +7,15 @@
     "adjustMarginsForEdgeToEdge": "force"
   },
   "plugins": {
-    "LocalNotifications": { "iconColor": "#f9694f" },
-    "SocialLogin": { "google": true, "facebook": false, "apple": false, "twitter": false }
+    "LocalNotifications": {
+      "iconColor": "#f9694f",
+      "smallIcon": "ic_stat_drip"
+    },
+    "SocialLogin": {
+      "google": true,
+      "facebook": false,
+      "apple": false,
+      "twitter": false
+    }
   }
 }
