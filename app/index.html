@@ -46,7 +46,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .scan .rb[hidden]{display:none}.scan .stop:has(#sfl[hidden])::after{content:"";width:44px}
 .scan .rb svg{width:22px;height:22px}.scan .rb.on{background:#ffd84d;color:#3a2e2a}
 .scan .ttl{font-weight:700;font-size:17px;background:rgba(0,0,0,.45);padding:9px 16px;border-radius:99px;backdrop-filter:blur(6px)}
-.scan .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 140px);text-align:center;font-weight:600;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6);margin:0;z-index:2}
+.scan .hint{position:absolute;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 140px);white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;text-align:center;font-weight:600;font-size:15px;margin:0;z-index:2;background:rgba(20,14,12,.62);padding:8px 16px;border-radius:99px;backdrop-filter:blur(6px);color:#fff;opacity:1}
 .scan .hint .dots i{background:#fff}
 .scan .sbot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 36px;z-index:2;transition:opacity .25s}
 .scan.busy .sbot,.scan.done .sbot,.scan.nocam .sbot,.scan.nocam .hint{opacity:0;pointer-events:none}
@@ -73,6 +73,29 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .offd .stage{width:112px;height:132px;margin:0 auto;transform-origin:50% 92%;animation:look 2.8s ease-in-out infinite}
 @keyframes look{0%,100%{transform:rotate(0)}22%{transform:rotate(-8deg)}50%{transform:rotate(0)}72%{transform:rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.scan .c,.scan.busy .c,.offd .stage,.offd .wf .a,.offd .wf .wx{animation:none}.offd .wf .a{opacity:.5}}
+.stage[data-mood=sip] .eyes{display:none}.stage[data-mood=sip] .shut,.stage[data-mood=sip] .mSleep{display:inline}.stage[data-mood=sip] .mOk{display:none}
+.scan .taster{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:118px;transform:translate(-50%,230%);transition:transform .55s cubic-bezier(.3,1.45,.5,1);z-index:3;pointer-events:none}
+.scan.busy .taster,.scan.tasted .taster{transform:translate(-50%,0)}
+.scan .taster .stage{width:118px;height:auto;margin:0;transform-origin:50% 90%}
+.scan.busy .taster .stage{animation:sipp .6s ease-in-out infinite}
+@keyframes sipp{50%{transform:scale(1.06,.95)}}
+.scan .taster .stage.gulp{animation:gulp .75s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gulp{0%{transform:none}28%{transform:scale(.88,1.12)}52%{transform:scale(1.12,.9)}70%{transform:translateX(-3px)}80%{transform:translateX(3px)}90%{transform:translateX(-2px)}100%{transform:none}}
+.scan .taster .stage.nope{animation:nope .65s ease-in-out}
+@keyframes nope{20%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+.scan .taster .wave{transition:fill .45s}
+.scan .straw{position:absolute;left:-40px;top:-90px;width:200px;height:210px;overflow:visible;transition:opacity .25s}
+.scan .straw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scan .straw .sp{stroke:#f9694f;stroke-width:9}
+.scan .straw .sl{stroke:rgba(255,255,255,.9);stroke-width:3.5;stroke-dasharray:7 15;animation:flow .45s linear infinite}
+@keyframes flow{to{stroke-dashoffset:22}}
+.scan.tasted .straw{opacity:0}
+.scan.busy .hint,.scan.tasted .hint{bottom:calc(env(safe-area-inset-bottom,0px) + 54px);font-size:16px}
+.scan .hint.in{animation:hin .3s ease-out}
+.scan.tasted .hint{bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font-size:19px;font-weight:700}
+@keyframes hin{from{opacity:0;transform:translateY(6px)}}
+.scan.tasted .sbot{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scan .taster .stage,.scan .straw .sl{animation:none!important}}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -1878,6 +1901,7 @@ function openScan(){
  const el=document.createElement('div');el.id='scan';el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan your drink');
  el.innerHTML=`<video playsinline muted autoplay></video><img class="frz" alt="" hidden>
  <div class="vf"><i class="c ktl"></i><i class="c ktr"></i><i class="c kbl"></i><i class="c kbr"></i></div>
+ <div class="taster" aria-hidden="true">${drip('sip',S.outfit,.62)}<svg class="straw" viewBox="0 0 200 210"><path class="sp" d="M99 202H44q-16 0-16-16V-30q0-26 26-38"/><path class="sl" d="M99 202H44q-16 0-16-16V-30q0-26 26-38"/></svg></div>
  <div class="stop"><button class="rb" id="sx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span class="ttl">Scan your drink</span><button class="rb" id="sfl" aria-label="Flash" hidden><svg viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg></button></div>
  <p class="hint" id="shint">Fit your drink inside the corners</p>
  <div class="sbot"><label class="gal" aria-label="Choose a photo"><input type="file" accept="image/*" id="sgal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#fff"/><path d="M5 18l5-5 3 3 2-2 4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></label><button class="shut" id="shut" aria-label="Scan drink"><span></span></button><span></span></div>
@@ -1898,13 +1922,23 @@ async function scanBlob(el,blob){
  if(isOff()){offlineSheet(blob);return}
  if(curUrl)URL.revokeObjectURL(curUrl);curBlob=blob;curUrl=URL.createObjectURL(blob);
  const fz=el.querySelector('.frz');fz.src=curUrl;fz.hidden=false;stopCam();el.classList.remove('nocam');el.querySelector('.noc').hidden=true;
- el.classList.add('busy');el.querySelector('#shint').innerHTML='Drip is checking your drink<span class="dots"> <i></i><i></i><i></i></span>';
- const t0=Date.now(),out=await aiLook(blob);
+ const hint=el.querySelector('#shint'),st=el.querySelector('.taster .stage'),nap=ms=>new Promise(r=>setTimeout(r,ms));
+ const say=t=>{hint.classList.remove('in');void hint.offsetWidth;hint.textContent=t;hint.classList.add('in')};
+ const steps=['Tasting…','Measuring the ounces…','Checking the colour…'];let si=0;
+ el.classList.add('busy');say(steps[0]);
+ const tick=setInterval(()=>{if(si<steps.length-1)say(steps[++si])},1100);
+ const t0=Date.now(),out=await aiLook(blob);clearInterval(tick);
  if(!document.body.contains(el)||out.abort)return;
  if(out.off){offlineSheet(blob);return}
- const wait=Math.max(0,900-(Date.now()-t0));if(wait)await new Promise(r=>setTimeout(r,wait));
+ const wait=Math.max(0,800-(Date.now()-t0));if(wait)await nap(wait);
  if(!document.body.contains(el))return;
- el.classList.remove('busy');el.classList.add('done');await new Promise(r=>setTimeout(r,320));
+ const r=out.r;el.classList.remove('busy');el.classList.add('tasted');
+ if(r&&r.is_drink!==false){
+  const col=/^#[0-9a-f]{6}$/i.test(r.color||'')&&(r.kind||'')!=='water'?r.color:null;
+  if(col){const w=st.querySelectorAll('.wave');if(w.length===2){w[1].setAttribute('fill',col);w[0].setAttribute('fill',mix(col,'#ffffff',.45))}}
+  st.dataset.mood='happy';st.classList.add('gulp');el.classList.add('done');bloop();say(r.drink?String(r.drink).slice(0,32):'Got it!');await nap(1000);
+ }else if(r){st.dataset.mood='thirsty';st.classList.add('nope');say('Hmm, that’s not a drink…');await nap(850)}
+ else{st.dataset.mood='think';say('Hmm…');await nap(450)}
  if(!document.body.contains(el))return;
  stopCam();el.remove();showScan(out);
 }
