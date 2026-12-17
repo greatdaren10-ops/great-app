@@ -18,6 +18,20 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .stage[data-mood=tgig] .eyes,.stage[data-mood=twink] .eyes{display:none}
 .stage[data-mood=tgig] .joy,.stage[data-mood=tgig] .mBig,.stage[data-mood=twink] .wink,.stage[data-mood=twink] .mSmile,.stage[data-mood=tboop] .bUp,.stage[data-mood=tboop] .mO,.stage[data-mood=tgig] .spark{display:inline}
 .stage[data-mood=tgig] .bd{animation:tgig .7s cubic-bezier(.3,1.3,.5,1)}.stage[data-mood=twink] .bd{animation:twk .65s ease-in-out}.stage[data-mood=tboop] .bd{animation:tboop .45s cubic-bezier(.3,1.4,.5,1)}
+.offc{position:relative;width:120px;height:86px;margin:2px auto 0}
+.offc svg{width:120px;height:86px;overflow:visible}
+.offc .cl{animation:ofl 3.2s ease-in-out infinite}
+.offc .sl{stroke-dasharray:90;stroke-dashoffset:90;animation:osl .7s .35s cubic-bezier(.3,1.4,.5,1) forwards}
+.offc .bar{animation:obl 1.6s ease-in-out infinite}.offc .bar:nth-child(2){animation-delay:.2s}.offc .bar:nth-child(3){animation-delay:.4s}
+@keyframes ofl{50%{transform:translateY(-5px)}}@keyframes osl{to{stroke-dashoffset:0}}@keyframes obl{0%,100%{opacity:.25}50%{opacity:.9}}
+.offw{text-align:center}.offw .nm{font-size:22px;font-weight:700;margin:4px 0}.offw .cm{color:var(--mute);margin:0 8px 14px}
+.offw .stage{width:110px;height:130px;margin:-8px auto 0}
+.offq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+.offq button{border:0;border-radius:16px;padding:10px 4px;font:inherit;font-weight:700;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.08);cursor:pointer}
+.offq button small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.ghost{background:none;border:0;color:var(--wa);font:inherit;font-weight:700;padding:10px;cursor:pointer}
+#aiBtn{position:relative}#aiBtn.off{opacity:.88}#aiBtn .offp{display:none;position:absolute;top:10px;right:12px;white-space:nowrap;background:#fff;color:#7a6d68;font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px}#aiBtn.off .offp{display:inline-block}
+@media (prefers-reduced-motion:reduce){.offc .cl,.offc .bar{animation:none}.offc .sl{animation:none;stroke-dashoffset:0}}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -1620,7 +1634,7 @@ function stars(gc){
 }
 
 /* ---------- mood ---------- */
-const LINES={ok:['Hey! A sip sounds nice.','Feeling a little… half full.','I’m right here, ready to fill up.'],happy:['Ahh, refreshing!','We’re over halfway!','Keep it flowing!'],drink:['Glug glug glug!','Ooh, that hit the spot.','Splash!','Mmm, wet.'],thirsty:['So… thirsty… *pant pant*','Water. Please. Anything.','I’m drying up over here…'],goal:['GOAL! Fully hydrated!','Party time, I’m full!','Look at me, 100% water.'],sleep:['Zzz… sip tomorrow…','Night night. Good job today.'],think:['Hmm, let me look…'],full:['Whoa, I’m sloshing! Let’s pace it.','I’m full! Sip again in a bit.','Easy there, slow and steady.'],tap:['Hehe, I’m squishy!','Boop!','Careful, I’ll spill!']};
+const LINES={ok:['Hey! A sip sounds nice.','Feeling a little… half full.','I’m right here, ready to fill up.'],happy:['Ahh, refreshing!','We’re over halfway!','Keep it flowing!'],drink:['Glug glug glug!','Ooh, that hit the spot.','Splash!','Mmm, wet.'],thirsty:['So… thirsty… *pant pant*','Water. Please. Anything.','I’m drying up over here…'],goal:['GOAL! Fully hydrated!','Party time, I’m full!','Look at me, 100% water.'],sleep:['Zzz… sip tomorrow…','Night night. Good job today.'],think:['Hmm, let me look…'],full:['Whoa, I’m sloshing! Let’s pace it.','I’m full! Sip again in a bit.','Easy there, slow and steady.'],tap:['Hehe, I’m squishy!','Boop!','Careful, I’ll spill!'],off:['No signal! Tap a cup and I’ll count it.','Offline, but I can still count cups!']};
 let moodT,cur='';
 function base(){const p=pct(),h=new Date().getHours(),tk=tank().f;const awake=S.wake<S.bed?(h>=S.wake&&h<S.bed):(h>=S.wake||h<S.bed);if(lastHourOz()>32||p>=(S.cap?1.05:1.5))return'full';if(!awake)return'sleep';if(p>=1&&tk>=.3)return'goal';if(tk<.2&&(h-S.wake+24)%24>=2)return'thirsty';if(tk>=.6)return'happy';return'ok'}
 setInterval(()=>{const st=$('#mainStage');if(!st||isLauncher())return;const t=tank();setLvl(st,t.f);paint(st);const e=$('#tkp');if(e)e.textContent=Math.round(t.f*100)+'%';if(!st.dataset.temp){const b=base();if(b!==cur)mood(b)}const bc=$('#mainStage .cs');if(bc&&!budT&&!st.dataset.temp)bc.dataset.mood=budMood()},10000);
@@ -1642,7 +1656,7 @@ function home(lv,pp0){
  $('#view').innerHTML=`<div class="hd"><div><div class="brand"><img src="${ICONURL}" alt=""><b>Drip</b></div><span class="hi">${greet()}${S.name?', '+esc(S.name):''}</span></div><div class="pills"><button class="pill lvp" id="lvp" style="--gc:${LV[level()-1].c}" aria-label="Level ${level()}, see levels">${gem(level()-1)}Lv ${level()}</button><div class="pill" title="Goal streak" id="skp" role="button" tabindex="0"><svg viewBox="0 0 24 24"><path fill="#ff8a1f" d="M12 1.5c1.2 4.2 6.5 6.3 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.4 0 2.2 1 3.4 2.2 3.4 0-4.2-.9-6.4 1.1-9.5z"/></svg>${s}</div></div></div>
  <div class="hero"><div class="blob"></div><div class="bubble" id="say">Hi!</div>${curBud()?`<div id="mainStage" class="bmain" data-mood="ok">${rig(curBud(),budMood(),show0)}</div>`:`<div id="mainStage" class="stage" data-mood="ok" data-outfit="${S.outfit}">${drip('ok',S.outfit,show0).replace(/^<div class="stage"[^>]*>|<\/div>$/g,'')}</div>`}
  <div class="amt"><b id="oz">${V(t)}</b> <span>of ${U(S.goal)}</span></div>${p>=(S.cap?1.05:1.5)||(S.cap&&p>=1)?S.cap?'<div class="fullc warn">You’ve reached your limit for today</div>':'<div class="fullc warn">Well hydrated · no need for more today</div>':p>=1?'<div class="fullc">Full for today ✓</div>':''}<div class="prog${p>=1?' done':''}"><i style="width:${Math.min(100,pp*100)}%"></i></div><div class="tank">${curBud()?esc(curBud().n):'Drip'}’s tank <b id="tkp">${Math.round(tk.f*100)}%</b><span id="tmix"></span> · drains as your body uses water</div>${!S.tips.tank&&L().length?'<div class="coach" id="coach"><b>Meet Drip’s tank</b><span>It fills when you drink and slowly drains as your body uses water. Keep Drip topped up with steady sips through the day!</span><button id="cgot">Got it</button></div>':''}</div>
- <button class="ai" id="aiBtn"><span class="aic">${sparkSvg}</span><span><b>Snap your drink</b><small>Take a photo. Drip works out the drink and the ounces.</small></span></button>
+ <button class="ai" id="aiBtn"><span class="aic">${sparkSvg}</span><span><b>Snap your drink</b><small>Take a photo. Drip works out the drink and the ounces.</small></span><span class="offp">Offline</span></button>
  <div class="card"><h2>Quick add</h2><div class="cups">${CUPS.map(([n,oz,c],i)=>`<button class="cup" data-i="${i}" style="background:${c}">${cupSvg(i)}${n}<small>${U(oz)}</small></button>`).join('')}</div></div>
  <div class="card"><div class="hd"><h2 style="margin:0">Today</h2>${L().length?'<button class="undo" id="undo">Undo last</button>':''}</div><div class="log" style="margin-top:10px">${L().length?L().slice().reverse().map(e=>`<div class="li"><i style="background:${e.kind&&e.kind!=='water'?mix(KIND[e.kind][1],'#ffffff',.6):''}">${e.src==='ai'?`<span style="color:var(--co)">${sparkSvg}</span>`:cupSvg(1)}</i><div><b>${esc(e.label)}</b><small>${esc(e.t)}${e.raw&&e.raw!==e.oz?` · ${U(e.raw)} drink`:''}</small></div><span>+${U(e.oz)}</span></div>`).join(''):'<p class="note" style="margin:0;color:var(--mute)">Nothing yet. Drip is waiting!</p>'}</div>${L().length?'<button class="ffw" id="ffw">Prototype: skip ahead 1 hour to watch Drip drain</button>':''}</div>
  <p class="foot">Prototype · drinks are saved in this browser only<br>Tip: pull down from the top of the phone, or long-press the Drip icon</p>`;
@@ -1650,7 +1664,7 @@ function home(lv,pp0){
  $('#mainStage').onclick=()=>{const now=Date.now();if(now-(window.__tapT||0)<380)return;window.__tapT=now;bloop();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}if(curBud()){setBud('sig',2200);return}clearTimeout(moodT);const st=$('#mainStage'),R=['tgig','twink','tboop'];window.__tapN=((window.__tapN||0)+1)%R.length;st.dataset.mood='';void st.offsetWidth;st.dataset.mood=R[window.__tapN];st.dataset.temp='1';cur='tap';const b=$('#say');b.textContent=pick(LINES.tap);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');moodT=setTimeout(()=>mood(base()),1300)};
  $('.cups').onclick=e=>{const b=e.target.closest('.cup');if(!b)return;const [n,oz]=CUPS[b.dataset.i];pace(oz,()=>{bloop();const prev=[tank().f,pct()];const r=addDrink(oz,n==='Sip'?'Sip of water':n==='Big jug'?'Big jug of water':n+' of water','cup');refreshHome(prev);celebrate(r)})};
  const u=$('#undo');if(u)u.onclick=()=>{L().pop();save();bloop(false);home()};
- $('#aiBtn').onclick=openAsk;$('#lvp').onclick=()=>show('levels');
+ $('#aiBtn').onclick=()=>openAsk();netMark();$('#lvp').onclick=()=>show('levels');
  paint($('#mainStage'));$('#skp').onclick=streakInfo;const cg=$('#cgot');if(cg)cg.onclick=()=>{S.tips.tank=1;save();$('#coach').remove()};freezeCheck();
  const ff=$('#ffw');if(ff)ff.onclick=()=>{Object.values(S.days).forEach(a=>a.forEach(e=>{if(e.ms)e.ms-=3600000}));save();const st=$('#mainStage'),k=tank().f;setLvl(st,k);paint(st);$('#tkp').textContent=Math.round(k*100)+'%';mood(base());toast('Skipped ahead 1 hour')};
 }
@@ -1789,7 +1803,24 @@ if(NATIVE&&window.supabase){const b64=b=>new Promise((res,rej)=>{const fr=new Fi
 let curBlob=null,curUrl=null,ctl=null;
 function closeSheet(){$('#sheet').hidden=true;if(ctl)ctl.abort();ctl=null;if(curUrl)URL.revokeObjectURL(curUrl);curUrl=null;curBlob=null;if(dict)try{dict.stop()}catch(e){}mood(base())}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
-function openAsk(){
+
+const isOff=()=>navigator.onLine===false;
+function offlineSheet(blob){
+ const s=$('#sheetIn');$('#sheet').hidden=false;mood('off',2600);
+ s.innerHTML=`<div class="grab"></div><div class="offw"><div class="offc" aria-hidden="true"><svg viewBox="0 0 120 86"><g class="cl"><path d="M30 66a18 18 0 0 1 2-36 26 26 0 0 1 50-4 20 20 0 0 1 8 40z" fill="#e3f2ff" stroke="#a8d4f5" stroke-width="3"/><g transform="translate(46 36)" fill="#7cc6ff"><rect class="bar" x="0" y="14" width="6" height="8" rx="2"/><rect class="bar" x="11" y="8" width="6" height="14" rx="2"/><rect class="bar" x="22" y="1" width="6" height="21" rx="2"/></g></g><line class="sl" x1="28" y1="14" x2="96" y2="76" stroke="#f9694f" stroke-width="6" stroke-linecap="round"/></svg></div>
+ <div class="nm">You’re offline</div><p class="cm">${blob?'I need internet to look at photos.':'Snapping needs internet.'} Tap what you drank and I’ll count it now.</p>
+ <div class="offq">${CUPS.map(([n,oz,c],i)=>`<button data-i="${i}" style="background:${c}">${n}<small>${U(oz)}</small></button>`).join('')}</div>
+ <button class="btn" id="offT">Type it instead</button><button class="ghost" id="offR">Try the camera again</button></div>`;
+ s.querySelector('.offq').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const [n,oz]=CUPS[b.dataset.i];closeSheet();
+  pace(oz,()=>{bloop();const prev=[tank().f,pct()];const r=addDrink(oz,n==='Sip'?'Sip of water':n==='Big jug'?'Big jug of water':n+' of water','cup');try{refreshHome(prev)}catch(e){try{home()}catch(_){}}celebrate(r)})};
+ $('#offT').onclick=()=>openAsk(true);
+ $('#offR').onclick=()=>{if(isOff()){const c=s.querySelector('.offc');c.style.animation='none';void c.offsetWidth;c.style.animation='tboop .5s';toast('Still offline. Check your Wi-Fi or data.')}else openAsk()};
+}
+function netMark(){const b=$('#aiBtn');if(b)b.classList.toggle('off',isOff())}
+addEventListener('offline',()=>{netMark()});
+addEventListener('online',()=>{netMark();if(!$('#sheet').hidden&&$('#offR'))openAsk();else toast('Back online. Snapping works again.')});
+function openAsk(typeOnly){
+ if(isOff()&&typeOnly!==true){offlineSheet();return}
  const s=$('#sheetIn');$('#sheet').hidden=false;
  s.innerHTML=`<div class="grab"></div><h2>What did you drink?</h2><p>Snap it or say it. Drip figures out the drink, the size, and how much counts as water.</p>
  <label class="snap"><input type="file" accept="image/*" capture="environment" id="pic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="4" fill="#fff"/><circle cx="12" cy="14" r="4" fill="#4fb3ff"/><rect x="8" y="4" width="8" height="4" rx="1.5" fill="#fff"/></svg><span>Snap your drink<small>Take or choose a photo</small></span></label>
@@ -1819,6 +1850,7 @@ function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)
  const drink=t.replace(/^(i (just )?(had|drank)|a|an)\s+/,'').replace(/\s+/g,' ').trim().slice(0,28)||'Drink';
  return{is_drink:true,drink:drink.charAt(0).toUpperCase()+drink.slice(1),oz:fmt(oz),hydration_oz:fmt(oz*f),comment:f===0?'That one doesn’t hydrate me, sorry!':pick(['Ooh, gimme gimme!','Pour it in!','Yum, logging that!'])}}
 async function analyze(blob,text){
+ if(blob&&isOff()){offlineSheet(blob);return}
  const s=$('#sheetIn');if(dict)try{dict.stop()}catch(e){}
  if(curUrl)URL.revokeObjectURL(curUrl);curUrl=blob?URL.createObjectURL(blob):null;
  s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="think">${drip('think',S.outfit,pct())}<p>Drip is looking<span class="dots"> <i></i><i></i><i></i></span></p></div>`;
@@ -1831,7 +1863,7 @@ Estimate hydration credit in oz: water, sparkling water and sports drinks about 
 If the photo or text is clearly not a drink, set is_drink to false.
 Reply with JSON only: {"is_drink":boolean,"drink":"short name, 1-4 words","kind":"one of water, coffee, tea, juice, soda, milk, sports, other","oz":number,"hydration_oz":number,"comment":"one playful line in Drip's voice, at most 12 words, no emoji","color":"hex color of the liquid as it looks in a glass, e.g. #FF8A00 for Fanta orange, #C9F29A for Sprite, #5A2A14 for cola"}`;
   try{const v=await sample.json(prompt,{images:blob?[blob]:undefined,modelTier:'quick',signal:ctl.signal});if(v&&typeof v==='object'){r=v;ai=true}}
-  catch(e){if(e&&e.name==='AbortError')return;if(e&&e.code==='rate_limited')toast('Drip needs a breather. Try again in a bit.');else if(e&&e.code==='not_granted')toast('Drip made a quick guess instead');}
+  catch(e){if(e&&e.name==='AbortError')return;if(blob&&!text&&(isOff()||e instanceof TypeError)){ctl=null;if(!$('#sheet').hidden)offlineSheet(blob);return}if(e&&e.code==='rate_limited')toast('Drip needs a breather. Try again in a bit.');else if(e&&e.code==='not_granted')toast('Drip made a quick guess instead');}
   ctl=null;
  }
  if($('#sheet').hidden)return;
