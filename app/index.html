@@ -37,11 +37,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .scan .kbl{bottom:-2px;left:-2px;border-right:0;border-top:0;border-bottom-left-radius:28px;--dx:-1;--dy:1}
 .scan .kbr{bottom:-2px;right:-2px;border-left:0;border-top:0;border-bottom-right-radius:28px;--dx:1;--dy:1}
 @keyframes cbr{50%{transform:translate(calc(var(--dx)*3px),calc(var(--dy)*3px))}}
-.scan .beam{position:absolute;left:5%;right:5%;top:4%;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#8fdcff 20%,#fff 50%,#8fdcff 80%,transparent);box-shadow:0 0 22px 8px rgba(124,212,255,.55);opacity:0}
-.scan.busy .beam{opacity:1;animation:beam 1.5s ease-in-out infinite alternate}
 .scan.busy .c{border-color:#8fdcff;animation:cbusy .75s ease-in-out infinite alternate}
 .scan.busy .vf{box-shadow:0 0 0 2000px rgba(0,0,0,.55)}
-@keyframes beam{from{top:4%}to{top:94%}}
 @keyframes cbusy{to{transform:translate(calc(var(--dx)*-5px),calc(var(--dy)*-5px))}}
 .scan.done .c{border-color:#9be37a;animation:none}
 .scan .stop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;z-index:2}
@@ -75,7 +72,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 @keyframes wx{0%,58%{transform:scale(0)}68%{transform:scale(1.3)}76%,92%{transform:scale(1)}100%{transform:scale(0)}}
 .offd .stage{width:112px;height:132px;margin:0 auto;transform-origin:50% 92%;animation:look 2.8s ease-in-out infinite}
 @keyframes look{0%,100%{transform:rotate(0)}22%{transform:rotate(-8deg)}50%{transform:rotate(0)}72%{transform:rotate(8deg)}}
-@media (prefers-reduced-motion:reduce){.scan .c,.scan.busy .c,.offd .stage,.offd .wf .a,.offd .wf .wx{animation:none}.offd .wf .a{opacity:.5}.scan.busy .beam{animation:none;top:48%}}
+@media (prefers-reduced-motion:reduce){.scan .c,.scan.busy .c,.offd .stage,.offd .wf .a,.offd .wf .wx{animation:none}.offd .wf .a{opacity:.5}}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -1880,7 +1877,7 @@ function openScan(){
  closeSheet();closeScan();
  const el=document.createElement('div');el.id='scan';el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan your drink');
  el.innerHTML=`<video playsinline muted autoplay></video><img class="frz" alt="" hidden>
- <div class="vf"><i class="c ktl"></i><i class="c ktr"></i><i class="c kbl"></i><i class="c kbr"></i><div class="beam"></div></div>
+ <div class="vf"><i class="c ktl"></i><i class="c ktr"></i><i class="c kbl"></i><i class="c kbr"></i></div>
  <div class="stop"><button class="rb" id="sx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span class="ttl">Scan your drink</span><button class="rb" id="sfl" aria-label="Flash" hidden><svg viewBox="0 0 24 24"><path d="M13 2L5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg></button></div>
  <p class="hint" id="shint">Fit your drink inside the corners</p>
  <div class="sbot"><label class="gal" aria-label="Choose a photo"><input type="file" accept="image/*" id="sgal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#fff"/><path d="M5 18l5-5 3 3 2-2 4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></label><button class="shut" id="shut" aria-label="Scan drink"><span></span></button><span></span></div>
@@ -1940,7 +1937,7 @@ function showScan(out){
  const name=String(r.drink||'Drink').slice(0,32),comment=String(r.comment||'').slice(0,90);
  const draw=()=>{s.querySelector('#ozv').textContent=U(oz);s.querySelector('#cnt').textContent=ratio>=.99?'All of it counts as water':ratio===0?'Doesn’t count toward water':`Counts as ${U(oz*ratio)} of water`};
  s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="res">${drip('happy',S.outfit,pct())}<div class="nm"></div><p class="cm"></p><div class="step"><button id="dm" aria-label="Less">−</button><b id="ozv"></b><button id="dp" aria-label="More">+</button></div><span class="cnt" id="cnt"></span><div class="row2"><button class="btn ghost" id="cx">Cancel</button><button class="btn blue" id="ok">Log it</button></div><p class="aiNote">Drip’s best guess. Adjust if it looks off.</p></div>`;
- s.querySelector('.nm').textContent=name;s.querySelector('.cm').textContent=comment;draw();
+ s.querySelector('.nm').textContent=name;s.querySelector('.cm').textContent=comment;draw();if(/^#[0-9a-f]{6}$/i.test(r.color||'')&&(r.kind||'')!=='water'){const w=s.querySelectorAll('.res .wave');if(w.length===2){w[1].setAttribute('fill',r.color);w[0].setAttribute('fill',mix(r.color,'#ffffff',.45))}}
  $('#dm').onclick=()=>{oz=Math.max(1,fmt(oz-(oz>16?2:1)));draw()};$('#dp').onclick=()=>{oz=Math.min(200,fmt(oz+(oz>=16?2:1)));draw()};
  $('#cx').onclick=closeSheet;
  $('#ok').onclick=()=>{const h=fmt(oz*ratio);closeSheet();pace(oz,()=>{bloop();const prev=[tank().f,pct()];const kk=KIND[r.kind]?r.kind:kindOf(name),cc=/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:(kk==='water'?null:dcol(name,kk));const res=addDrink(h,name,'ai',oz,kk,cc);refreshHome(prev);celebrate(res)})};
