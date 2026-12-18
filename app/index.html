@@ -96,6 +96,26 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 @keyframes hin{from{opacity:0;transform:translateY(6px)}}
 .scan.tasted .sbot{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.scan .taster .stage,.scan .straw .sl{animation:none!important}}
+.stage[data-mood=dry] .mOk,.stage[data-mood=parched] .mOk,.stage[data-mood=relief] .mOk{display:none}
+.stage[data-mood=dry],.stage[data-mood=parched]{--empty:light-dark(#f2e2cf,#3c3026)}
+.stage[data-mood=dry] .lids,.stage[data-mood=dry] .mFlat{display:inline}
+.stage[data-mood=dry] .pu,.stage[data-mood=parched] .pu{animation:none;transform:translate(0,4px)}
+.stage[data-mood=dry] .bd{animation:droop 4.4s ease-in-out infinite}
+.stage[data-mood=thirsty] .drops,.stage[data-mood=parched] .drops,.stage[data-mood=parched] .lids,.stage[data-mood=parched] .worry,.stage[data-mood=parched] .mPant,.stage[data-mood=parched] .heat{display:inline}
+.drip .drops path{transform-box:fill-box;opacity:0;animation:dfall 1.8s ease-in infinite}
+.drip .drops .d2{animation-delay:.6s}.drip .drops .d3{animation-delay:1.2s}
+@keyframes dfall{0%{opacity:0;transform:translateY(-4px)}15%{opacity:1}100%{opacity:0;transform:translateY(46px) scale(.8)}}
+.stage[data-mood=thirsty] .mPant path:nth-child(2),.stage[data-mood=parched] .mPant path:nth-child(2){transform-box:fill-box;transform-origin:50% 0;animation:tng .32s ease-in-out infinite alternate}
+@keyframes tng{to{transform:translateY(2.5px) scaleY(1.25)}}
+.drip .heat path{opacity:0;animation:heat 2.2s ease-in-out infinite}.drip .heat path:nth-child(2){animation-delay:.5s}.drip .heat path:nth-child(3){animation-delay:1s}
+@keyframes heat{0%{opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+.stage[data-mood=parched] .bd{transform-box:fill-box;transform-origin:50% 100%;animation:wilt 3.6s ease-in-out infinite;filter:saturate(.45) brightness(1.04)}
+@keyframes wilt{0%,100%{transform:rotate(-5deg) skewX(-5deg) scale(1.02,.95)}50%{transform:rotate(-8deg) skewX(-8deg) scale(1.03,.93)}}
+.stage[data-mood=parched] .armL{transform:rotate(-20deg)}.stage[data-mood=parched] .armR{transform:rotate(20deg)}
+.stage[data-mood=relief] .eyes{display:none}.stage[data-mood=relief] .joy,.stage[data-mood=relief] .mBig,.stage[data-mood=relief] .spark{display:inline}
+.stage[data-mood=relief] .bd{transform-box:fill-box;transform-origin:50% 100%;animation:relief 1s cubic-bezier(.3,1.6,.5,1)}
+@keyframes relief{0%{transform:rotate(-7deg) skewX(-7deg) scale(1.03,.92);filter:saturate(.5)}35%{transform:scale(.9,1.14)}60%{transform:scale(1.08,.94)}100%{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.drip .drops path,.drip .heat path,.stage[data-mood=parched] .bd,.stage[data-mood=relief] .bd{animation:none!important}.drip .drops path,.drip .heat path{opacity:.7}}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -949,6 +969,7 @@ function drip(mood='ok',outfit='none',lvl=.5){
 <path d="M62 112q4 -22 22 -40" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
 <circle cx="66" cy="150" r="8" fill="#ff8aa0" opacity=".45"/><circle cx="134" cy="150" r="8" fill="#ff8aa0" opacity=".45"/>
 <g class="eyes"><circle cx="78" cy="125" r="17" fill="#fff" stroke="#2b2321" stroke-width="3.5"/><circle cx="122" cy="125" r="17" fill="#fff" stroke="#2b2321" stroke-width="3.5"/><g class="pu"><circle cx="80" cy="128" r="8.5" fill="#2b2321"/><circle cx="124" cy="128" r="8.5" fill="#2b2321"/><circle cx="83" cy="124" r="2.8" fill="#fff"/><circle cx="127" cy="124" r="2.8" fill="#fff"/></g></g>
+<g class="lids x"><path d="M61 125a17 17 0 0 1 34 0z" style="fill:var(--empty)" stroke="#2b2321" stroke-width="3.5" stroke-linejoin="round"/><path d="M105 125a17 17 0 0 1 34 0z" style="fill:var(--empty)" stroke="#2b2321" stroke-width="3.5" stroke-linejoin="round"/></g>
 <g class="wink x"><circle cx="78" cy="125" r="17" fill="#fff" stroke="#2b2321" stroke-width="3.5"/><circle cx="80" cy="128" r="8.5" fill="#2b2321"/><circle cx="83" cy="124" r="2.8" fill="#fff"/><path d="M108 127q14 -11 28 0" stroke="#2b2321" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
 <g class="bUp x" stroke="#2b2321" stroke-width="4" stroke-linecap="round" fill="none"><path d="M62 101q12 -8 24 -2"/><path d="M138 101q-12 -8 -24 -2"/></g>
 <path class="mSmile x" d="M88 154q12 13 24 0" fill="none" stroke="#2b2321" stroke-width="4.5" stroke-linecap="round"/>
@@ -958,9 +979,11 @@ function drip(mood='ok',outfit='none',lvl=.5){
 <path class="mOk x" d="M88 156q12 12 24 0" fill="none" stroke="#2b2321" stroke-width="4.5" stroke-linecap="round"/>
 <g class="mBig x"><path d="M84 153q16 26 32 0z" fill="#2b2321" stroke="#2b2321" stroke-width="3" stroke-linejoin="round"/><path d="M91 162.5q9 -8 18 0q-9 4.5 -18 0z" fill="#ff8aa0"/><path d="M100 159.8v2.2" stroke="#e46a86" stroke-width="1.4" stroke-linecap="round"/></g>
 <g class="mPant x"><path d="M85 151q15 22 30 0z" fill="#2b2321" stroke="#2b2321" stroke-width="3" stroke-linejoin="round"/><path d="M91.5 160.5q8.5 -8 17 0q-8.5 4.2 -17 0z" fill="#ff8aa0"/><path d="M100 157.8v2.2" stroke="#e46a86" stroke-width="1.4" stroke-linecap="round"/></g>
+<path class="mFlat x" d="M89 159q11 -3 22 0" fill="none" stroke="#2b2321" stroke-width="4.5" stroke-linecap="round"/>
 <ellipse class="mSleep x" cx="100" cy="160" rx="5.5" ry="4.5" fill="#2b2321"/>
 <ellipse class="mO x" cx="110" cy="160" rx="5" ry="6" fill="#2b2321"/><path class="mFull x" d="M86 158q3.5 -5 7 0t7 0t7 0t7 0" stroke="#2b2321" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g class="sweat x" fill="#7cc6ff"><path d="M150 96q-6 9 0 13q6 -4 0 -13z"/></g>
+<g class="drops x" fill="#7cc6ff"><path class="d1" d="M156 104q-5 8 0 11q5 -3 0 -11z"/><path class="d2" d="M44 112q-5 8 0 11q5 -3 0 -11z"/><path class="d3" d="M148 132q-4 7 0 9q4 -2 0 -9z"/></g>
 <g class="o-glasses x"><path d="M54 112h42v12a14 14 0 0 1-14 14h-14a14 14 0 0 1-14-14zM104 112h42v12a14 14 0 0 1-14 14h-14a14 14 0 0 1-14-14z" fill="#2b2321"/><path d="M96 117h8" stroke="#2b2321" stroke-width="4"/><path d="M62 119h12M112 119h12" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/></g>
 <g class="o-hat x"><path d="M82 26L100 -24L118 26Z" fill="#f9694f"/><circle cx="92" cy="8" r="3" fill="#fff"/><circle cx="106" cy="-4" r="3" fill="#ffd84d"/><circle cx="104" cy="16" r="3" fill="#fff"/><circle cx="100" cy="-26" r="7" fill="#ffd84d"/></g>
 <g class="o-crown x"><path d="M74 30L80 0L92 16L100 -10L108 16L120 0L126 30Z" fill="#ffc21a" stroke="#e09a00" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="21" r="4" fill="#f9694f"/><circle cx="86" cy="23" r="3" fill="#4fb3ff"/><circle cx="114" cy="23" r="3" fill="#4fb3ff"/></g>
@@ -974,6 +997,7 @@ function drip(mood='ok',outfit='none',lvl=.5){
 <g class="o-halo x"><ellipse cx="100" cy="-12" rx="30" ry="8" fill="none" stroke="#ffd84d" stroke-width="6"/><ellipse cx="100" cy="-12" rx="30" ry="8" fill="none" stroke="#fff6c2" stroke-width="2"/></g>
 <g class="o-snork x"><rect x="54" y="104" width="92" height="42" rx="18" fill="#7fd6ff" fill-opacity=".45" stroke="#ff9f1a" stroke-width="6"/><path d="M150 140V60q0-10 10-10h6" stroke="#ff9f1a" stroke-width="7" fill="none" stroke-linecap="round"/></g>
 </g>
+<g class="heat x" fill="none" stroke="#f5a65b" stroke-width="4" stroke-linecap="round"><path d="M74 34q-5 -7 0 -13t0 -13"/><path d="M98 14q-5 -7 0 -13t0 -13"/><path d="M122 34q-5 -7 0 -13t0 -13"/></g>
 <g class="spark x" fill="#ffd84d"><path d="M22 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M180 78l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
 </svg></div>`;
 }
@@ -1659,7 +1683,7 @@ function enqueue(f){OQ.push(f);if(!oqB)nextO()}
 function nextO(){const f=OQ.shift();if(!f){oqB=false;return}oqB=true;f(()=>setTimeout(nextO,250))}
 function levelCheck(){if(!S.onb||isLauncher()||document.querySelector('#app .pwall'))return;const l=level();if(l>S.lvlSeen){const from=S.lvlSeen;S.lvlSeen=l;save();for(let x=Math.max(from+1,1);x<=l;x++)enqueue(done=>cine(x,done))}}
 function celebrate(r){sfx.pour();
- if(r.hitNow){mood('goal');fanfare();confetti();setBud('dance',3600)}else{mood('drink',1400);setBud('happy',1800)}
+ if(r.hitNow){mood('goal');fanfare();confetti();setBud('dance',3600)}else{const dry=['thirsty','parched'].includes(cur);mood(dry?'relief':'drink',dry?2200:1400);setBud('happy',1800)}
  if(r.xp>0)floatXP(r.xp);else if(pct()>=1)setTimeout(()=>toast('You’re full for today, so no extra XP. Only drink if you’re thirsty.'),600);
  let delay=r.hitNow?1500:800;
  if(r.ev.some(e=>e.k==='q'||e.k==='qb'))setTimeout(sfx.quest,delay-200);
@@ -1707,11 +1731,11 @@ function stars(gc){
 }
 
 /* ---------- mood ---------- */
-const LINES={ok:['Hey! A sip sounds nice.','Feeling a little… half full.','I’m right here, ready to fill up.'],happy:['Ahh, refreshing!','We’re over halfway!','Keep it flowing!'],drink:['Glug glug glug!','Ooh, that hit the spot.','Splash!','Mmm, wet.'],thirsty:['So… thirsty… *pant pant*','Water. Please. Anything.','I’m drying up over here…'],goal:['GOAL! Fully hydrated!','Party time, I’m full!','Look at me, 100% water.'],sleep:['Zzz… sip tomorrow…','Night night. Good job today.'],think:['Hmm, let me look…'],full:['Whoa, I’m sloshing! Let’s pace it.','I’m full! Sip again in a bit.','Easy there, slow and steady.'],tap:['Hehe, I’m squishy!','Boop!','Careful, I’ll spill!'],off:['No signal! Tap a cup and I’ll count it.','Offline, but I can still count cups!']};
+const LINES={ok:['Hey! A sip sounds nice.','Feeling a little… half full.','I’m right here, ready to fill up.'],happy:['Ahh, refreshing!','We’re over halfway!','Keep it flowing!'],drink:['Glug glug glug!','Ooh, that hit the spot.','Splash!','Mmm, wet.'],thirsty:['So… thirsty… *pant pant*','Water. Please. Anything.','I’m drying up over here…'],dry:['Getting a little dry over here…','A sip would be lovely right now.','Feeling kinda parched-ish…'],parched:['I… need… water…','Running on empty here!','So dry I’m basically dust.'],relief:['Ahhh! That hits the spot!','I’m ALIVE again!','Ooh, sweet relief!'],goal:['GOAL! Fully hydrated!','Party time, I’m full!','Look at me, 100% water.'],sleep:['Zzz… sip tomorrow…','Night night. Good job today.'],think:['Hmm, let me look…'],full:['Whoa, I’m sloshing! Let’s pace it.','I’m full! Sip again in a bit.','Easy there, slow and steady.'],tap:['Hehe, I’m squishy!','Boop!','Careful, I’ll spill!'],off:['No signal! Tap a cup and I’ll count it.','Offline, but I can still count cups!']};
 let moodT,cur='';
-function base(){const p=pct(),h=new Date().getHours(),tk=tank().f;const awake=S.wake<S.bed?(h>=S.wake&&h<S.bed):(h>=S.wake||h<S.bed);if(lastHourOz()>32||p>=(S.cap?1.05:1.5))return'full';if(!awake)return'sleep';if(p>=1&&tk>=.3)return'goal';if(tk<.2&&(h-S.wake+24)%24>=2)return'thirsty';if(tk>=.6)return'happy';return'ok'}
+function base(){const p=pct(),h=new Date().getHours(),tk=tank().f;const awake=S.wake<S.bed?(h>=S.wake&&h<S.bed):(h>=S.wake||h<S.bed);if(lastHourOz()>32||p>=(S.cap?1.05:1.5))return'full';if(!awake)return'sleep';if(p>=1&&tk>=.3)return'goal';if((h-S.wake+24)%24>=2){if(tk<.08)return'parched';if(tk<.2)return'thirsty';if(tk<.4)return'dry'}if(tk>=.6)return'happy';return'ok'}
 setInterval(()=>{const st=$('#mainStage');if(!st||isLauncher())return;const t=tank();setLvl(st,t.f);paint(st);const e=$('#tkp');if(e)e.textContent=Math.round(t.f*100)+'%';if(!st.dataset.temp){const b=base();if(b!==cur)mood(b)}const bc=$('#mainStage .cs');if(bc&&!budT&&!st.dataset.temp)bc.dataset.mood=budMood()},10000);
-function mood(m,ms){const st=$('#mainStage');clearTimeout(moodT);if(!st)return;st.dataset.mood=m;st.dataset.temp=ms?'1':'';const bc=st.querySelector('.cs');if(bc&&!budT)bc.dataset.mood={drink:'happy',goal:'love',full:'surprised',sleep:'sleepy',thirsty:'sad',think:'surprised'}[m]||budMood();if(m!==cur){const b=$('#say');if(b){b.textContent=pick(LINES[m]);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}cur=m;if(ms)moodT=setTimeout(()=>mood(base()),ms)}
+function mood(m,ms){const st=$('#mainStage');clearTimeout(moodT);if(!st)return;st.dataset.mood=m;st.dataset.temp=ms?'1':'';const bc=st.querySelector('.cs');if(bc&&!budT)bc.dataset.mood={drink:'happy',goal:'love',full:'surprised',sleep:'sleepy',thirsty:'sad',parched:'sad',relief:'happy',think:'surprised'}[m]||budMood();if(m!==cur){const b=$('#say');if(b){b.textContent=pick(LINES[m]);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}cur=m;if(ms)moodT=setTimeout(()=>mood(base()),ms)}
 
 /* ---------- screens ---------- */
 const cupSvg=i=>`<svg viewBox="0 0 40 40"><path d="M10 8h20l-3 26a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#fff" stroke="#2b2321" stroke-width="2.5" stroke-linejoin="round"/><path d="M11.5 ${20-i*3}h17l-1.9 ${14+i*3}a2 2 0 0 1-2 1.6h-9.2a2 2 0 0 1-2-1.6z" fill="#4fb3ff"/></svg>`;
