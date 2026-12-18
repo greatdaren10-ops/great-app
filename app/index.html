@@ -1419,6 +1419,7 @@ function auth(mode,opt={}){
  const scr2=(m,top,h,p,body)=>`<div class="auth">${hero({m,top,l:.6})}<div class="abd"><h1>${h}</h1><p>${p}</p>${body}</div></div>`;
  const err=t=>{const e=$('#aer');e.textContent=t;bloop(false);const d=o.querySelector('.ahd .stage');if(d){d.dataset.mood='thirsty';clearTimeout(o._rt);o._rt=setTimeout(()=>{d.dataset.mood='happy'},1400)}};
  const gg=cb=>{$('#gg').onclick=()=>googlePick(o,cb)};
+ if(NATIVE&&!sb&&mode!=='welcome'){o.innerHTML=scr2('thirsty',bk,'Can’t connect right now','Drip couldn’t load sign-in on this phone. Please update “Android System WebView” and “Chrome” in the Play Store, then try again.',`<button class="btn" id="nsr">Try again</button>${opt.skip?'<button class="skip" id="alt">Skip for now</button>':''}<span class="push"></span>`);$('#obk').onclick=opt.back||(()=>{o.hidden=true;$('#sb').classList.remove('hot');opt.cancel&&opt.cancel()});$('#nsr').onclick=()=>location.reload();if($('#alt'))$('#alt').onclick=()=>opt.skip();return}
  if(mode==='welcome'){
   o.innerHTML=`<div class="wel">${hero({m:'happy',l:.62})}<div class="abd"><h1>Meet Drip,<br>your water buddy.</h1><p>He fills up when you drink, cheers you on, and gives you a little nudge when you forget.</p><span class="push"></span><button class="btn" id="wstart">Get started</button><div class="login">Already have an account?<button id="wlog">Log in</button></div></div></div>`;
   setTimeout(()=>{const d=o.querySelector('.wel .ahd .stage');if(d){d.dataset.mood='drink';setTimeout(()=>{d.dataset.mood='happy'},1300)}},1100);
