@@ -36,12 +36,21 @@ jobs:
         run: npx cap sync android 2>&1 | tee -a build.log
       - name: Build app bundle
         run: cd android && ./gradlew bundleRelease --no-daemon --stacktrace 2>&1 | tee -a ../build.log
+      - name: Build shareable APK (test key, for sideloading only)
+        run: |
+          cd android && ./gradlew assembleRelease --no-daemon 2>&1 | tee -a ../build.log
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore share.jks -alias share -storepass sharepass -keypass sharepass -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Drip Test Build" 2>&1 | tail -1
+          $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks share.jks --ks-pass pass:sharepass --key-pass pass:sharepass --out ../drip-share.apk aligned.apk
+          $BT/apksigner verify ../drip-share.apk && echo APK_OK | tee -a ../build.log
       - name: Publish result to build-output branch
         if: always()
         run: |
           mkdir -p out
           cp build.log out/ || true
           cp android/app/build/outputs/bundle/release/*.aab out/drip-unsigned.aab 2>/dev/null || true
+          cp drip-share.apk out/drip-share.apk 2>/dev/null || true
           (npm ls --depth=0 || true) > out/versions.txt
           echo "run ${{ github.run_number }} at $(date -u)" > out/info.txt
           cd out
