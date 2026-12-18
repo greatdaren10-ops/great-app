@@ -116,6 +116,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:fo
 .stage[data-mood=relief] .bd{transform-box:fill-box;transform-origin:50% 100%;animation:relief 1s cubic-bezier(.3,1.6,.5,1)}
 @keyframes relief{0%{transform:rotate(-7deg) skewX(-7deg) scale(1.03,.92);filter:saturate(.5)}35%{transform:scale(.9,1.14)}60%{transform:scale(1.08,.94)}100%{transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.drip .drops path,.drip .heat path,.stage[data-mood=parched] .bd,.stage[data-mood=relief] .bd{animation:none!important}.drip .drops path,.drip .heat path{opacity:.7}}
+#onb .gbtn,#onb .or{display:none!important}
 @keyframes tgig{18%{transform:scale(1.09,.9)}42%{transform:translateY(-12px) scale(.95,1.06)}66%{transform:translateY(0) scale(1.04,.96)}84%{transform:scale(.99,1.01)}}
 @keyframes twk{35%{transform:rotate(-6deg)}70%{transform:rotate(2.5deg)}}
 @keyframes tboop{30%{transform:scale(.9,1.1)}62%{transform:scale(1.05,.96)}}
@@ -1481,7 +1482,7 @@ const PLANS={yearly:{id:'drip_plus_yearly',price:'$24.99',per:'year',mo:'$2.08',
 const PWF=[['bell','Reminders that know your pace','Nudges when you fall behind, quiet when you’re on track'],['cam','Every drink counts right','Soda, coffee or tea, Drip works out the real water'],['ice','Streaks that forgive','3 freezes a month, so one busy day won’t reset you'],['friend','A new friend every month','Collect characters and outfits as you hit your goals'],['chart','See your progress','Weeks, months and records at a glance']];
 const PWI={bell:'<path d="M12 21a2.3 2.3 0 0 0 2.3-2.3h-4.6A2.3 2.3 0 0 0 12 21zm6.5-5.5V11A6.5 6.5 0 0 0 13.4 4.6V4a1.4 1.4 0 0 0-2.8 0v.6A6.5 6.5 0 0 0 5.5 11v4.5l-1.8 1.8v.9h16.6v-.9z" fill="#ffb020"/>',friend:'<circle cx="12" cy="12" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#fff6c8" stroke-width="1.4"/>',shirt:'<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3c-1 2-2.5 3-4 3S9 5 8 3z" fill="#ff8fb1"/>',cam:'<path d="M8.6 5h6.8l1.4 2H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2.2z" fill="#4fb3ff"/><circle cx="12" cy="13" r="3.4" fill="#fff"/>',ice:'<rect x="4" y="4" width="16" height="16" rx="5" fill="#bfeaff" stroke="#6cc4f0" stroke-width="2"/><path d="M8 9l4-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',chart:'<rect x="4" y="12" width="4" height="8" rx="1.5" fill="#2cbf9f"/><rect x="10" y="7" width="4" height="13" rx="1.5" fill="#2cbf9f"/><rect x="16" y="3" width="4" height="17" rx="1.5" fill="#2cbf9f"/>'};
 function paywall(from,done){
- if(S.plus){done&&done();return}
+ if(!S.plus){S.plus={plan:'yearly',since:today(),grant:true};save()}if(S.plus){done&&done();return}
  let sel='yearly';const ov=document.createElement('div');ov.className='pwall';app.appendChild(ov);
  const d3=new Date(Date.now()+3*864e5).toLocaleDateString([],{month:'short',day:'numeric'}),hr2=h=>new Date(2000,0,1,h).toLocaleTimeString([],{hour:'numeric'});
  const I={lock:'<path d="M7 11V8a5 5 0 0 1 9.6-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="10" rx="3" fill="#fff"/>',bell:'<path d="M12 21a2.3 2.3 0 0 0 2.3-2.3h-4.6A2.3 2.3 0 0 0 12 21zm6.5-5.5V11A6.5 6.5 0 0 0 13.4 4.6V4a1.4 1.4 0 0 0-2.8 0v.6A6.5 6.5 0 0 0 5.5 11v4.5l-1.8 1.8v.9h16.6v-.9z" fill="#fff"/>',crown:'<path d="M3 18L4.5 7l5 4.5L12 4l2.5 7.5 5-4.5L21 18z" fill="#fff"/>'};
@@ -1892,7 +1893,7 @@ let sample=null,dict=null,aiImages=false;
 
 if(NATIVE&&window.supabase){const b64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
  sample={json:async(prompt,o={})=>{const mm=/morning challenge/.test(prompt),m=prompt.match(/Their words: """([\s\S]*?)"""/);const image=o.images&&o.images[0]?await b64(o.images[0]):'';
-  const ss=sb&&(await sb.auth.getSession()).data.session;if(!ss){const e=new Error('no session');e.code='not_granted';throw e}
+  let ss=sb&&(await sb.auth.getSession()).data.session;if(!ss&&sb){try{const a=await sb.auth.signInAnonymously();ss=a&&a.data&&a.data.session}catch(e){}}if(!ss){const e=new Error('no session');e.code='not_granted';throw e}
   const r=await fetch(SB_URL+'/functions/v1/scan-drink',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({mode:mm?'mm':'drink',text:m?m[1]:'',image}),signal:o.signal});
   const j=await r.json().catch(()=>({}));if(r.status===429){const e=new Error('limit');e.code='rate_limited';throw e}if(!r.ok||!j.result){const e=new Error(j.error||'ai');e.code='not_granted';throw e}return j.result}};aiImages=true}
 (async()=>{try{sample=await claude.use('sample');if(sample){try{aiImages=!!(await sample.limits()).images}catch(e){}}}catch(e){}})();
