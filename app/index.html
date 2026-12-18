@@ -1892,9 +1892,9 @@ let sample=null,dict=null,aiImages=false;
 
 if(NATIVE&&window.supabase){const b64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(b)});
  sample={json:async(prompt,o={})=>{const mm=/morning challenge/.test(prompt),m=prompt.match(/Their words: """([\s\S]*?)"""/);const image=o.images&&o.images[0]?await b64(o.images[0]):'';
-  const ss=sb&&(await sb.auth.getSession()).data.session;if(!ss){const e=new Error('no session');e.code='not_granted';throw e}
+  const ss=sb&&(await sb.auth.getSession()).data.session;if(!ss){const e=new Error('no session');e.code='no_account';throw e}
   const r=await fetch(SB_URL+'/functions/v1/scan-drink',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({mode:mm?'mm':'drink',text:m?m[1]:'',image}),signal:o.signal});
-  const j=await r.json().catch(()=>({}));if(r.status===429){const e=new Error('limit');e.code='rate_limited';throw e}if(!r.ok||!j.result){const e=new Error(j.error||'ai');e.code='not_granted';throw e}return j.result}};aiImages=true}
+  const j=await r.json().catch(()=>({}));if(r.status===429){const e=new Error('limit');e.code='rate_limited';throw e}if(r.status===401){const e=new Error('auth');e.code='no_account';throw e}if(!r.ok||!j.result){const e=new Error(j.error||'ai');e.code='server';throw e}return j.result}};aiImages=true}
 (async()=>{try{sample=await claude.use('sample');if(sample){try{aiImages=!!(await sample.limits()).images}catch(e){}}}catch(e){}})();
 (async()=>{try{dict=await claude.use('dictation')}catch(e){}})();
 let curBlob=null,curUrl=null,ctl=null;
@@ -1928,8 +1928,11 @@ async function startCam(el){
   stopCam();scanStream=st;v.srcObject=st;await v.play().catch(()=>{});
   const tr=st.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};el.querySelector('#sfl').hidden=!cap.torch;
  }catch(e){if(document.body.contains(el))camFail(el)}}
+async function hasAcct(){if(!NATIVE)return true;try{return !!(sb&&(await sb.auth.getSession()).data.session)}catch(e){return false}}
+function needAcct(){closeScan();closeSheet();const fin=()=>{$('#onb').hidden=true;$('#sb').classList.remove('hot');try{show('home')}catch(e){}toast('You’re all set! Let’s scan.');setTimeout(openScan,600)};auth('signup',{close:1,line:'Make a free account to scan your drinks. It keeps your streak and history safe too.',done:fin,emailDone:fin})}
 function openScan(){
  if(isOff()){offlineSheet();return}
+ if(NATIVE&&!openScan._ok){hasAcct().then(ok=>{if(ok){openScan._ok=1;openScan();openScan._ok=0}else needAcct()});return}
  closeSheet();closeScan();
  const el=document.createElement('div');el.id='scan';el.className='scan';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan your drink');
  el.innerHTML=`<video playsinline muted autoplay></video><img class="frz" alt="" hidden>
@@ -1977,14 +1980,14 @@ async function scanBlob(el,blob){
 }
 async function aiLook(blob){
  if(!sample||!aiImages)return{none:true};
- ctl=new AbortController();
+ ctl=new AbortController();let tOut=false;const tmr=setTimeout(()=>{tOut=true;if(ctl)ctl.abort()},40000);
  const prompt=`You are Drip, a cheerful water-droplet mascot in a hydration tracking app. The user scanned a photo of something they are about to drink or just drank.
 ONLY drinks count: a beverage or drinkable liquid in a glass, cup, mug, can, bottle, carton, jug or similar (water, sparkling water, coffee, tea, juice, soda, milk, plant milk, smoothie, shake, sports drink, energy drink, kombucha, coconut water, alcoholic drinks). Anything else is NOT a drink: fruit (even juicy fruit like apples, oranges or watermelon), food, snacks, meals, soup, ice cream, an empty container with no liquid, people, pets, objects, screens, or liquids that are not for drinking. If it is not clearly a drink, set is_drink to false and use comment to tell them kindly that you only scan drinks.
 For a drink: identify it and estimate its total volume in US fluid ounces. Use typical sizes when unclear (glass 8, can 12, water bottle 16.9, medium cafe cup 16, large cafe cup 20-24). If several drinks are shown, add them up.
 Estimate hydration credit in oz: water, sparkling water and sports drinks about 100%; tea, coffee, milk and smoothies about 90%; juice and soda about 85%; energy drinks about 80%; alcoholic drinks 0%.
 Reply with JSON only: {"is_drink":boolean,"drink":"short name, 1-4 words","kind":"one of water, coffee, tea, juice, soda, milk, sports, other","oz":number,"hydration_oz":number,"comment":"one playful line in Drip's voice, at most 12 words, no emoji","color":"hex color of the liquid as it looks in a glass, e.g. #FF8A00 for Fanta orange, #C9F29A for Sprite, #5A2A14 for cola"}`;
- try{const v=await sample.json(prompt,{images:[blob],modelTier:'quick',signal:ctl.signal});ctl=null;return v&&typeof v==='object'?{r:v}:{none:true}}
- catch(e){ctl=null;if(e&&e.name==='AbortError')return{abort:true};if(isOff()||e instanceof TypeError)return{off:true};if(e&&e.code==='rate_limited')return{limit:true};return{none:true}}
+ try{const v=await sample.json(prompt,{images:[blob],modelTier:'quick',signal:ctl.signal});clearTimeout(tmr);ctl=null;return v&&typeof v==='object'?{r:v}:{none:true}}
+ catch(e){clearTimeout(tmr);ctl=null;if(e&&e.name==='AbortError')return tOut?{server:true}:{abort:true};if(isOff()||e instanceof TypeError)return{off:true};if(e&&e.code==='rate_limited')return{limit:true};if(e&&e.code==='no_account')return{auth:true};if(e&&e.code==='server')return{server:true};return{none:true}}
 }
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});const k=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
 function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)\s*(fl\.?\s*oz|oz|ounces?|ml|millilit\w*|l|lit\w*)\b/);
@@ -1996,6 +1999,8 @@ function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)
 function showScan(out){
  const s=$('#sheetIn');$('#sheet').hidden=false;const th=curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:'';
  const again=(title,msg,md)=>{s.innerHTML=`<div class="grab"></div>${th}<div class="res">${drip(md,S.outfit,pct())}<div class="nm"></div><p class="cm"></p><button class="btn" id="back">Scan again</button></div>`;s.querySelector('.nm').textContent=title;s.querySelector('.cm').textContent=msg;$('#back').onclick=openScan};
+ if(out.auth){needAcct();return}
+ if(out.server){again('Drip’s scanner is having a moment','Something went wrong on our side. Give it a minute and scan again.','think');return}
  if(out.limit){again('Drip needs a breather','You’ve scanned a lot today. Try again in a bit, or tap a cup on the home screen.','full');return}
  const r=out.r;
  if(!r){again('Hmm, I couldn’t read that','Get the whole drink inside the corners, in good light, and scan again.','think');return}
