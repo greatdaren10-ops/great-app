@@ -11,7 +11,7 @@
     "@capacitor/app": "latest",
     "@capacitor/cli": "latest",
     "@capacitor/core": "latest",
-    "@capacitor/local-notifications": "latest",
+    "@capacitor/local-notifications": "9.0.1",
     "@capacitor/status-bar": "latest",
     "@capgo/capacitor-social-login": "9.0.3",
     "@revenuecat/purchases-capacitor": "latest",
