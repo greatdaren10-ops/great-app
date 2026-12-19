@@ -1,0 +1,12 @@
+drip-app@1.0.0 /home/runner/work/great-app/great-app
+├── @capacitor/android@9.2.0
+├── @capacitor/app@9.0.2
+├── @capacitor/cli@9.2.0
+├── @capacitor/core@9.2.0
+├── @capacitor/local-notifications@9.0.1
+├── @capacitor/status-bar@9.0.2
+├── @capgo/capacitor-social-login@9.0.3
+├── @revenuecat/purchases-capacitor@15.4.0
+├── @supabase/supabase-js@2.120.1
+└── esbuild@0.28.2
+
