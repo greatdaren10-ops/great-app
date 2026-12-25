@@ -405,7 +405,7 @@ body.real .sb,body.real .nb,body.real #launch,body.real #notif{display:none!impo
 .think p{margin:6px 0 0;font-weight:600}
 .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wa);margin:0 3px;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-8px)}}
-.thumb{width:100%;max-height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}
+.thumb{width:100%;max-height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}.thumbw{position:relative;width:100%;height:min(270px,32vh);border-radius:20px;overflow:hidden;margin-bottom:12px;background:#2b211c;flex:none}.thumbw:before{content:'';position:absolute;inset:-30px;background:var(--u) center/cover no-repeat;filter:blur(22px) brightness(.8) saturate(1.1)}.thumbw .thumb{position:relative;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;border-radius:0}
 .res{background:var(--card);border-radius:22px;padding:16px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
 .res .nm{font-size:24px;font-weight:700;line-height:1.15}
 .res .cm{color:var(--mute);margin:4px 0 12px;font-size:15px}
@@ -2054,7 +2054,7 @@ function guess(t){t=(t||'').toLowerCase();let oz=null,m=t.match(/(\d+(?:\.\d+)?)
  const drink=t.replace(/^(i (just )?(had|drank)|a|an)\s+/,'').replace(/\s+/g,' ').trim().slice(0,28)||'Drink';
  return{is_drink:true,drink:drink.charAt(0).toUpperCase()+drink.slice(1),oz:fmt(oz),hydration_oz:fmt(oz*f),comment:f===0?'That one doesn’t hydrate me, sorry!':pick(['Ooh, gimme gimme!','Pour it in!','Yum, logging that!'])}}
 function showScan(out){
- const s=$('#sheetIn');$('#sheet').hidden=false;const th=curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:'';
+ const s=$('#sheetIn');$('#sheet').hidden=false;const th=curUrl?`<div class="thumbw" style="--u:url(${curUrl})"><img class="thumb" src="${curUrl}" alt="Your drink photo"></div>`:'';
  const again=(title,msg,md)=>{s.innerHTML=`<div class="grab"></div>${th}<div class="res">${drip(md,S.outfit,pct())}<div class="nm"></div><p class="cm"></p><button class="btn" id="back">Scan again</button></div>`;s.querySelector('.nm').textContent=title;s.querySelector('.cm').textContent=msg;$('#back').onclick=openScan};
  if(out.auth){needAcct();return}
  if(out.server){again('Drip’s scanner is having a moment','Something went wrong on our side. Give it a minute and scan again.','think');return}
@@ -2065,7 +2065,7 @@ function showScan(out){
  let oz=Math.min(200,Math.max(.5,+r.oz||8)),ratio=Math.min(1,Math.max(0,(+r.hydration_oz>=0?+r.hydration_oz:oz)/oz));
  const name=String(r.drink||'Drink').slice(0,32),comment=String(r.comment||'').slice(0,90);
  const draw=()=>{s.querySelector('#ozv').textContent=U(oz);s.querySelector('#cnt').textContent=ratio>=.99?'All of it counts as water':ratio===0?'Doesn’t count toward water':`Counts as ${U(oz*ratio)} of water`};
- s.innerHTML=`<div class="grab"></div>${curUrl?`<img class="thumb" src="${curUrl}" alt="Your drink photo">`:''}<div class="res">${drip('happy',S.outfit,pct())}<div class="nm"></div><p class="cm"></p><div class="step"><button id="dm" aria-label="Less">−</button><b id="ozv"></b><button id="dp" aria-label="More">+</button></div><span class="cnt" id="cnt"></span><div class="row2"><button class="btn ghost" id="cx">Cancel</button><button class="btn blue" id="ok">Log it</button></div><p class="aiNote">Drip’s best guess. Adjust if it looks off.</p></div>`;
+ s.innerHTML=`<div class="grab"></div>${curUrl?`<div class="thumbw" style="--u:url(${curUrl})"><img class="thumb" src="${curUrl}" alt="Your drink photo"></div>`:''}<div class="res">${drip('happy',S.outfit,pct())}<div class="nm"></div><p class="cm"></p><div class="step"><button id="dm" aria-label="Less">−</button><b id="ozv"></b><button id="dp" aria-label="More">+</button></div><span class="cnt" id="cnt"></span><div class="row2"><button class="btn ghost" id="cx">Cancel</button><button class="btn blue" id="ok">Log it</button></div><p class="aiNote">Drip’s best guess. Adjust if it looks off.</p></div>`;
  s.querySelector('.nm').textContent=name;s.querySelector('.cm').textContent=comment;draw();if(/^#[0-9a-f]{6}$/i.test(r.color||'')&&(r.kind||'')!=='water'){const w=s.querySelectorAll('.res .wave');if(w.length===2){w[1].setAttribute('fill',r.color);w[0].setAttribute('fill',mix(r.color,'#ffffff',.45))}}
  $('#dm').onclick=()=>{oz=Math.max(1,fmt(oz-(oz>16?2:1)));draw()};$('#dp').onclick=()=>{oz=Math.min(200,fmt(oz+(oz>=16?2:1)));draw()};
  $('#cx').onclick=closeSheet;
