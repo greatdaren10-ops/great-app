@@ -1536,7 +1536,22 @@ function tour(i,done){
   if(step.act){const hd=e=>{if(!e.target.closest(step.act))return;v.removeEventListener('click',hd,true);setTimeout(()=>tour(i+1,done),1700)};v.addEventListener('click',hd,true)}
  });
 }
-function flushEv(ev){buddyCheck().forEach(b=>enqueue(done=>showBud(b,done)));ev.filter(e=>e.k==='aw').forEach(e=>enqueue(done=>showAward(e.a,e.tier,done)));ev.filter(e=>e.k==='mb').forEach(e=>enqueue(done=>showMonth(e.t,e.mi,done)));levelCheck();featCheck().forEach(f=>enqueue(done=>showFeat(f,done)))}
+function firstDay(){const ks=Object.keys(S.days||{}).filter(k=>(S.days[k]||[]).length).sort();return !ks.length||ks[0]===today()}
+function levelOne(){if(!S.onb||isLauncher()||document.querySelector('#app .pwall'))return false;const l=level();if(l>S.lvlSeen){S.lvlSeen=l;save();enqueue(done=>cine(l,done));return true}return false}
+function flushEv(ev){
+ let shown=0;
+ buddyCheck().forEach(b=>{enqueue(done=>showBud(b,done));shown++});
+ ev.filter(e=>e.k==='mb').forEach(e=>{enqueue(done=>showMonth(e.t,e.mi,done));shown++});
+ if(!shown&&levelOne())shown++;
+ const aw=ev.filter(e=>e.k==='aw');
+ if(aw.length){
+  const outfit=e=>OUT.some(x=>x.req&&x.req.aw===e.a.id&&x.req.t===e.tier);
+  const pick=aw.find(outfit)||(firstDay()?aw.find(e=>e.a.id==='hero'):aw[aw.length-1]);
+  let quiet=aw;
+  if(pick&&(!shown||outfit(pick))){enqueue(done=>showAward(pick.a,pick.tier,done));shown++;quiet=aw.filter(e=>e!==pick)}
+  if(quiet.length)setTimeout(()=>toast(quiet.length===1?`🏅 New award: ${quiet[0].a.n} ${ROM(quiet[0].tier)} · see Awards`:`🏅 ${quiet.length} new awards waiting in Awards`),shown?400:200);
+ }
+}
 function rampGoal(){const r=S.ramp;if(!r)return;const [y,m,d]=r.from.split('-').map(Number),wk=Math.floor((Date.now()-new Date(y,m-1,d))/6048e5),g=Math.min(r.tgt,r.start+8*wk);if(g!==S.goal){S.goal=g;save();if(g>=r.tgt)S.ramp=null;toast(`New week, new goal: ${U(g)} a day`)}}
 
 const DRP='M100 14C100 14 40 88 40 132A60 60 0 0 0 160 132C160 88 100 14 100 14Z';
@@ -1690,7 +1705,7 @@ function celebrate(r){sfx.pour();
  if(r.xp>0)floatXP(r.xp);else if(pct()>=1)setTimeout(()=>toast('You’re full for today, so no extra XP. Only drink if you’re thirsty.'),600);
  let delay=r.hitNow?1500:800;
  if(r.ev.some(e=>e.k==='q'||e.k==='qb'))setTimeout(sfx.quest,delay-200);
- r.ev.forEach(e=>{if(e.k==='q'||e.k==='wk'||e.k==='fz'||e.k==='qb'){const m=e.k==='qb'?'All 3 quests done! A bonus chest is waiting in Awards':e.k==='q'?`Quest done! Open your chest in Awards`:e.k==='fz'?'7-day streak! You earned a streak freeze':'Weekly challenge complete! +150 XP';setTimeout(()=>toast(m),delay);delay+=1500}});
+ {const qe=r.ev.filter(e=>['q','wk','fz','qb'].includes(e.k));if(qe.length){const top=['qb','fz','wk','q'].map(k=>qe.find(e=>e.k===k)).find(Boolean),nq=qe.filter(e=>e.k==='q').length;const m=top.k==='qb'?'All 3 quests done! A bonus chest is waiting in Awards':top.k==='fz'?'7-day streak! You earned a streak freeze':top.k==='wk'?'Weekly challenge complete! +150 XP':nq>1?`${nq} quests done! Open your chests in Awards`:'Quest done! Open your chest in Awards';setTimeout(()=>toast(m),delay);delay+=1500}}
  setTimeout(()=>{if(touring){pend.push(...r.ev);return}flushEv(r.ev)},delay);
 }
 function floatXP(n){sfx.coin();const st=$('#mainStage');if(!st||reduce)return;const r=st.getBoundingClientRect(),s0=scr.getBoundingClientRect();const f=document.createElement('div');f.className='fxp';f.textContent=`+${n} XP`;f.style.left=((r.left-s0.left+r.width*.7)/K)+'px';f.style.top=((r.top-s0.top+r.height*.15)/K)+'px';scr.appendChild(f);setTimeout(()=>f.remove(),1200)}
