@@ -405,7 +405,7 @@ body.real .sb,body.real .nb,body.real #launch,body.real #notif{display:none!impo
 .think p{margin:6px 0 0;font-weight:600}
 .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wa);margin:0 3px;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-8px)}}
-.thumb{width:100%;max-height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}.thumbw{position:relative;width:100%;height:min(270px,32vh);border-radius:20px;overflow:hidden;margin-bottom:12px;background:#2b211c;flex:none}.thumbw:before{content:'';position:absolute;inset:-30px;background:var(--u) center/cover no-repeat;filter:blur(22px) brightness(.8) saturate(1.1)}.thumbw .thumb{position:relative;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;border-radius:0}
+.thumb{width:100%;max-height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}.thumbw{position:relative;height:34vh;max-height:300px;width:25.5vh;max-width:225px;border-radius:24px;overflow:hidden;margin:0 auto 12px;background:#2b211c;flex:none;box-shadow:0 10px 24px rgba(60,30,10,.18);border:3px solid #fff}.thumbw .thumb{position:relative;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:0;border-radius:0}
 .res{background:var(--card);border-radius:22px;padding:16px;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
 .res .nm{font-size:24px;font-weight:700;line-height:1.15}
 .res .cm{color:var(--mute);margin:4px 0 12px;font-size:15px}
@@ -2032,7 +2032,7 @@ function openScan(){
  el.querySelector('#sre').onclick=()=>startCam(el);
  el.querySelector('#sfl').onclick=async e=>{const btn=e.currentTarget,t=scanStream&&scanStream.getVideoTracks()[0];if(!t)return;const on=!btn.classList.contains('on');try{await t.applyConstraints({advanced:[{torch:on}]});btn.classList.toggle('on',on)}catch(_){}};
  el.querySelector('#shut').onclick=async()=>{const v=el.querySelector('video');if(!v.videoWidth){toast('Camera is still starting…');return}
-  const k=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  const vw=v.videoWidth,vh=v.videoHeight,ew=v.clientWidth||vw,eh=v.clientHeight||vh,sc=Math.max(ew/vw,eh/vh),sw=Math.min(vw,ew/sc),sh=Math.min(vh,eh/sc),sx=(vw-sw)/2,sy=(vh-sh)/2,k=Math.min(1,1024/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b)scanBlob(el,b)};
  startCam(el);
 }
